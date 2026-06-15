@@ -1,26 +1,124 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@theme {
+  --font-sans: var(--font-poppins), sans-serif;
+  --font-heading: var(--font-museo), serif;
+
+  --color-brand-red: #e21a22;
+  --color-brand-red-dark: #b30e15;
+  --color-brand-yellow: #fff200;
+  --color-brand-gold: #fad000;
+  --color-brand-magenta: #e3007e;
+  --color-brand-dark: #212121;
+  --color-brand-light: #f8fafc;
+
+
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+:root {
+  --background: #ffffff;
+  --foreground: #0f172a;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #090d16;
+    --foreground: #f8fafc;
+  }
+}
+
+
+
+.gradient-brand-smooth {
+  position: relative;
+
+  background: linear-gradient(135deg,
+      var(--color-brand-red) 0%,
+      #ff121a 35%,
+      #e7171e 50%,
+      #b90f15 75%,
+      var(--color-brand-red-dark) 100%);
+
+  background-size: 250% 250%;
+  animation: brandGradientFlow 12s ease-in-out infinite;
+}
+
+.gradient-brand-smooth::before {
+  content: "";
+  position: absolute;
+  inset: -50%;
+
+  background:
+    radial-gradient(ellipse at center,
+      rgba(255, 255, 255, 0.06) 0%,
+      transparent 60%);
+
+  animation: waveFloat 18s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes brandGradientFlow {
+  0% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+@keyframes waveFloat {
+  0% {
+    transform: translate(-5%, -2%) rotate(0deg);
+  }
+
+  50% {
+    transform: translate(5%, 2%) rotate(3deg);
+  }
+
+  100% {
+    transform: translate(-5%, -2%) rotate(0deg);
   }
 }
 
 body {
-  background: var(--background);
+  background-image: linear-gradient(rgba(255, 255, 255, 0.3), rgba(255, 255, 255, 0.3)), url('/images/bg.png') !important;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  background-attachment: fixed;
+  min-height: 100vh;
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  overflow-x: hidden;
+}
+
+/* Ensure Poppins is applied to everything as requested */
+body,
+button,
+input,
+select,
+textarea,
+span,
+p,
+a,
+li {
+  font-family: var(--font-poppins), sans-serif;
+}
+
+/* Ensure Museo is applied to headings */
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-museo), serif;
+}
+
+.clip-path-triangle {
+  clip-path: polygon(100% 0, 100% 100%, 0 100%);
 }

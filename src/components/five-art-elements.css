@@ -1,0 +1,194 @@
+/* Five Arts CSS styles */
+.five-arts-container {
+  position: relative;
+  width: 100%;
+  background-color: transparent;
+  background-image: linear-gradient(180deg, #EC1C24 0%, #FBED1A 100%);
+  overflow: hidden;
+}
+/* Aspect ratio for desktop to ensure pixel-perfect scaling */
+@media (min-width: 768px) {
+  .five-arts-container {
+    aspect-ratio: 1920 / 600;
+    min-height: 450px;
+  }
+}
+@media (max-width: 767px) {
+  .five-arts-container {
+    height: 420px;
+  }
+}
+.five-arts-rays {
+  position: absolute;
+  inset: 0;
+  background-size: cover;
+  background-position: center top;
+  mix-blend-mode: overlay;
+  opacity: 0.25;
+  pointer-events: none;
+  z-index: 1;
+}
+.five-arts-arch {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  z-index: 10;
+  pointer-events: none;
+}
+/* Base style for silhouette items */
+.art-item {
+  position: absolute;
+  display: flex;
+  flex-col: column;
+  align-items: center;
+  z-index: 5; /* Behind the white arch so they are masked at the bottom */
+  transition: all 0.3s ease;
+}
+.art-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.art-silhouette {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* Ensure it's pure white silhouette */
+  transition: transform 0.3s ease, filter 0.3s ease;
+}
+.art-item:hover .art-silhouette {
+  transform: scale(1.05);
+}
+/* Label above silhouette */
+.art-label {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  transform: translateX(-50%);
+  margin-bottom: 12px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+  z-index: 30;
+}
+.art-item:hover .art-label {
+  opacity: 1;
+  transform: translateX(-50%) translateY(-5px);
+}
+.art-label-img {
+  height: 22px;
+  width: auto;
+  object-fit: contain;
+  filter: brightness(0) invert(1); /* White labels */
+}
+/* Absolute coordinates for Silhouettes (Desktop vs Mobile) */
+/* Desktop percentages */
+@media (min-width: 768px) {
+  /* Art 1: Mallakhamb (Left) */
+  .art-item-1 {
+    left: 14%;
+    bottom: 22%;
+    width: 8%;
+  }
+  /* Art 2: Yoga (Inner Left) */
+  .art-item-2 {
+    left: 31%;
+    bottom: 33%;
+    width: 7.2%;
+  }
+  /* Art 3: Meditation (Center Peak) */
+  .art-item-3 {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 39%;
+    width: 9.8%;
+  }
+  /* Art 4: Silambam (Inner Right) */
+  .art-item-4 {
+    right: 31%;
+    bottom: 33%;
+    width: 8.3%;
+  }
+  /* Art 5: Chess (Right) */
+  .art-item-5 {
+    right: 14%;
+    bottom: 22%;
+    width: 4.8%;
+  }
+}
+/* Mobile adjustments (below 768px) */
+@media (max-width: 767px) {
+  .five-arts-arch {
+    height: 160px;
+    object-fit: fill;
+  }
+  .art-item-1 {
+    left: 4%;
+    bottom: 38%;
+    width: 14%;
+  }
+  .art-item-2 {
+    left: 24%;
+    bottom: 46%;
+    width: 13%;
+  }
+  .art-item-3 {
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 52%;
+    width: 18%;
+  }
+  .art-item-4 {
+    right: 24%;
+    bottom: 46%;
+    width: 15%;
+  }
+  .art-item-5 {
+    right: 4%;
+    bottom: 38%;
+    width: 9%;
+  }
+  
+  .art-label-img {
+    height: 16px;
+  }
+}
+/* Title and Description Overlay (centered inside/below the curve) */
+.five-arts-content {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 90%;
+  max-w: 680px;
+  text-align: center;
+  z-index: 25; /* In front of the white arch */
+}
+.five-arts-title {
+  color: #EC1C24; /* Solid Red */
+  font-weight: 900;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  margin-bottom: 6px;
+  font-size: 1.75rem;
+}
+.five-arts-desc {
+  color: #475569; /* Slate 600 */
+  font-size: 0.85rem;
+  line-height: 1.6;
+  font-weight: 500;
+}
+@media (max-width: 767px) {
+  .five-arts-content {
+    bottom: 12px;
+  }
+  .five-arts-title {
+    font-size: 1.25rem;
+    margin-bottom: 2px;
+  }
+  .five-arts-desc {
+    font-size: 0.7rem;
+    line-height: 1.4;
+  }
+}
