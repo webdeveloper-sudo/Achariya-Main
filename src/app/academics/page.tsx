@@ -20,6 +20,8 @@ export const metadata = {
   description: "Explore ACHARIYA's pioneering curriculum: Montessori education, BMIT brain mapping, 3D learning, JAIHO entrepreneurship, and world-class faculty.",
 };
 
+import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+
 export default function AcademicsPage() {
   const sections = [
     { name: "Overview", id: "#overview", icon: <BookOpen size={14} /> },
@@ -33,37 +35,7 @@ export default function AcademicsPage() {
     <main className="flex-1 flex flex-col bg-brand-dark/5/50 dark:bg-brand-dark/95/20">
       
       {/* 1. HERO BANNER */}
-      <section className="relative h-[45vh] min-h-[350px] flex items-center justify-center overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={heroBannerBg}
-            alt="ACHARIYA Academics Hero Banner"
-            fill
-            priority
-            className="object-cover object-center scale-105"
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/95 via-brand-dark/75 to-brand-red-dark/40 mix-blend-multiply" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-black/35" />
-        </div>
-
-        <div className="container mx-auto px-6 relative z-10 text-white mt-12">
-          <div className="max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-red/20 border border-brand-red/30 text-brand-yellow text-xs font-bold font-mono tracking-widest uppercase">
-              <Sparkles size={12} className="animate-pulse" /> 21st-Century Schooling
-            </div>
-            
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black font-heading leading-tight uppercase text-white drop-shadow-md">
-              Academics
-            </h1>
-            
-            <p className="text-base md:text-lg lg:text-xl font-medium text-brand-dark/20 font-sans max-w-2xl leading-relaxed">
-              Building Confident, Inspired & Skilled Future Icons.
-            </p>
-          </div>
-        </div>
-        
-        <div className="absolute bottom-0 left-0 right-0 h-8 bg-brand-dark/5 dark:bg-brand-dark/95 clip-path-triangle opacity-10" />
-      </section>
+      <BannerAndBreadCrumb title="Academics" img={heroBannerBg} />
 
       {/* 2. SECTION ANCHOR NAVIBAR (Sticky Sub-nav) */}
       <div className="w-full bg-white dark:bg-brand-dark/90 border-b border-brand-dark/8 dark:border-brand-dark/50 sticky top-[72px] z-30 shadow-sm backdrop-blur-md bg-white/95 dark:bg-brand-dark/90/95">

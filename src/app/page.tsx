@@ -15,6 +15,9 @@ import CoreValuesSection from "@/components/home/CoreValues";
 import VisionMission from "@/components/home/VisionMission";
 import OurPartners from "@/components/home/OurPartners";
 import OurChampions from "@/components/home/OurChampions";
+import DayAndBoardingSchools from "@/components/home/DayAndBoardingSchools";
+import CBSEachievers from "@/components/home/CBSEachievers";
+import Laboratories from "@/components/home/Laboratories";
 
 
 
@@ -39,6 +42,11 @@ export default function Home() {
         <AchariyaSchoolsAndColleges />
       </section>
 
+      {/* Day & Boarding Schools Section */}
+      <section>
+        <DayAndBoardingSchools />
+      </section>
+
       {/*Campus Section */}
       <section>
         {/* <VideoPlayer 
@@ -48,6 +56,11 @@ export default function Home() {
         /> */}
 
         <OurInfrastructrue />
+      </section>
+
+      {/* Laboratories Section */}
+      <section>
+        <Laboratories />
       </section>
 
       <section>
@@ -60,6 +73,9 @@ export default function Home() {
       </section>
       <section>
         <AchievementsAndAwards />
+      </section>
+      <section>
+        <CBSEachievers />
       </section>
       <section>
         <StandpointsWheel/> 

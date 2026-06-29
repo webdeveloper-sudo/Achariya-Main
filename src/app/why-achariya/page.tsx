@@ -28,6 +28,8 @@ export const metadata = {
     "Discover why ACHARIYA is the pioneer in 21st-century intelligence-based schooling, Multiple Intelligence (MI) methodology, and BMIT mapping in South India.",
 };
 
+import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
+
 export default function WhyAchariyaPage() {
   const pillars = [
     {
@@ -93,41 +95,7 @@ export default function WhyAchariyaPage() {
   return (
     <main className="flex-1 flex flex-col bg-brand-dark/5/50 dark:bg-brand-dark/95/20">
       {/* 1. HERO BANNER */}
-      <section className="relative h-[45vh] min-h-[350px] flex items-center justify-center overflow-hidden">
-        {/* Background Image */}
-        <div className="absolute inset-0 z-0">
-          <Image
-            src={bannerBg}
-            alt="Achariya campus banner"
-            fill
-            priority
-            className="object-cover object-center scale-105"
-          />
-          {/* Elegant Dark / Red Overlay */}
-          <div className="absolute inset-0 bg-gradient-to-r from-brand-dark/90 via-brand-dark/75 to-brand-red-dark/40 mix-blend-multiply" />
-          <div className="absolute inset-0 bg-gradient-to-t from-slate-900/90 via-transparent to-black/35" />
-        </div>
-
-        {/* Content */}
-        <div className="container mx-auto px-6 relative z-10 text-white mt-12">
-          <div className="max-w-4xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-yellow/10 border border-brand-yellow/30 text-brand-yellow text-xs font-bold font-mono tracking-widest uppercase animate-pulse">
-              <Sparkles size={12} /> Celebrating 2 Decades
-            </div>
-
-            <h1 className="text-4xl md:text-5xl lg:text-6xl font-black font-heading leading-tight uppercase text-white drop-shadow-md">
-              Why ACHARIYA
-            </h1>
-
-            <p className="text-base md:text-lg lg:text-xl font-medium text-brand-dark/20 font-sans max-w-2xl leading-relaxed">
-              The Choice for World-Class Education & Intelligent Schooling.
-            </p>
-          </div>
-        </div>
-
-        {/* Decorative Wave Divider */}
-        <div className="absolute bottom-0 left-0 right-0 h-8 bg-brand-dark/5 dark:bg-brand-dark/95 clip-path-triangle opacity-10" />
-      </section>
+      <BannerAndBreadCrumb title="Why Choose ACHARIYA" img={bannerBg} />
 
       {/* 2. THE STORY SECTION (Two-Column Grid) */}
       <section className="py-16 md:py-24 container mx-auto px-6 relative">
