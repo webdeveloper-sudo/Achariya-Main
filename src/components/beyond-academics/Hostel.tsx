@@ -13,7 +13,7 @@ export default function Hostel() {
   ];
 
   return (
-    <section id="hostel" className="py-16 md:py-24 container mx-auto px-6 scroll-mt-20">
+    <section id="hostel" className="py-16 container mx-auto px-6 scroll-mt-20">
       <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
         
         {/* Left Column: Hostel Image */}

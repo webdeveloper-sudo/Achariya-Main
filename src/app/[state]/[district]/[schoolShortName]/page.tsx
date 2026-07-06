@@ -3,7 +3,7 @@ import Link from "next/link";
 import Hero from "@/components/home/Hero";
 import AdmissionForm from "@/components/home/AdmissionForm";
 import Gallery from "@/components/home/Gallery";
-import { allSchoolsData } from "@/data/allSchoolsData";
+import { getSchoolsList } from "@/utils/schools";
 import { slugify } from "@/utils/slugify";
 import AchariyaSchoolsAndColleges from "@/components/AchariyaSchoolsAndColleges";
 import ChiefMentorMessage from "@/components/home/ChiefMentorMessage";
@@ -30,7 +30,8 @@ interface PageProps {
 export async function generateMetadata({ params }: PageProps) {
   const { state, district, schoolShortName } = await params;
 
-  const school = allSchoolsData.find((s) => {
+  const schools = await getSchoolsList();
+  const school = schools.find((s) => {
     return (
       slugify(s.state) === state &&
       slugify(s.district) === district &&
@@ -55,7 +56,8 @@ export default async function SchoolDetailPage({ params }: PageProps) {
   const { state, district, schoolShortName } = await params;
 
   // Find school record matching slugs
-  const school = allSchoolsData.find((s) => {
+  const schools = await getSchoolsList();
+  const school = schools.find((s) => {
     return (
       slugify(s.state) === state &&
       slugify(s.district) === district &&

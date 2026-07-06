@@ -8,6 +8,12 @@ import Heading from "@/components/ui/Heading";
 import schoolPin from "@/assets/images/school-pin.svg";
 import collegePin from "@/assets/images/clg-pin.svg";
 import Image from "next/image";
+import { Phone, Mail, MapPin } from "lucide-react";
+import facebookIcon from "@/assets/images/sm/3dicons-facebook-front-color.png";
+import instagramIcon from "@/assets/images/sm/3dicons-instagram-front-color.png";
+import linkedinIcon from "@/assets/images/sm/3dicons-linkedin-front-color.png";
+import xIcon from "@/assets/images/sm/3dicons-x-front-color.png";
+import youtubeIcon from "@/assets/images/sm/3dicons-youtube-front-color.png";
 
 
 // ─── Leaflet map loaded only on client (SSR-safe) ─────────────────────────────
@@ -81,6 +87,23 @@ const selectCls =
 
 // ─── Main Component ───────────────────────────────────────────────────────────
 export default function Contact() {
+  const [dynamicSchools, setDynamicSchools] = useState<any[]>(allSchoolsData);
+
+  useEffect(() => {
+    async function loadSchools() {
+      try {
+        const res = await fetch("/api/schools");
+        const json = await res.json();
+        if (json.success && json.data && json.data.length > 0) {
+          setDynamicSchools(json.data);
+        }
+      } catch (err) {
+        // Fallback
+      }
+    }
+    loadSchools();
+  }, []);
+
   const [form, setForm] = useState<FormState>({
     studentName: "",
     parentName: "",
@@ -102,7 +125,7 @@ export default function Contact() {
   const campusesForRegion = useMemo(() => {
     if (!form.region) return [];
     const seen = new Set<string>();
-    return allSchoolsData
+    return dynamicSchools
       .filter((s) => {
         if (form.region === "Chennai") return s.district === "Chennai";
         if (form.region === "Puducherry") return s.state === "Puducherry";
@@ -114,13 +137,13 @@ export default function Contact() {
         seen.add(s.schoolCode);
         return true;
       });
-  }, [form.region]);
+  }, [dynamicSchools, form.region]);
 
   const gradesForCampus = useMemo(() => {
     if (!form.campus) return [];
-    const school = allSchoolsData.find((s) => s.schoolCode === form.campus);
+    const school = dynamicSchools.find((s) => s.schoolCode === form.campus);
     return school?.classesOffered ?? [];
-  }, [form.campus]);
+  }, [dynamicSchools, form.campus]);
 
   // ── Field change helper ──────────────────────────────────────────────────
   const set = (field: keyof FormState) =>
@@ -152,7 +175,7 @@ export default function Contact() {
   };
 
   return (
-    <section id="contact" className="py-16 md:py-24 container mx-auto px-6 scroll-mt-20">
+    <section id="contact" className="py-16 md:py-24 max-w-7xl mx-auto  px-6 scroll-mt-20">
 
       {/* Section Heading */}
       <Heading
@@ -163,34 +186,12 @@ export default function Contact() {
       />
 
       {/* Two-column layout — matches FAQ / ChiefMentor pattern exactly */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
+      <div >
 
-        {/* ── LEFT: Leaflet Map Column ──────────────────────────────────────── */}
-        <div className="lg:col-span-6 w-full flex flex-col justify-center group relative">
-          <div
-            className="w-full h-full min-h-[450px] lg:min-h-0 relative overflow-hidden shadow-2xl transition-all duration-300"
-            style={{ borderRadius: "16px" }}
-          >
-            <AchariyaMap />
-          </div>
 
-          {/* Legend below map */}
-          <div className="mt-4 flex items-center absolute top-2  right-4 shadow-lg z-20 gap-2 justify-center bg-white p-1 rounded-sm">
-            <div className="flex items-center gap-2">
-              <Image src={schoolPin} alt="school pin" width={20} height={20}/>
-              <span className="text-[10px] font-sans font-semibold text-brand-dark/50 uppercase tracking-wider">Schools</span>
-            </div>
-            <div>|</div>
-            <div className="flex items-center gap-2">
-              <Image src={collegePin} alt="college pin" width={20} height={20}/>
-              <span className="text-[10px] font-sans font-semibold text-brand-dark/50 uppercase tracking-wider">Colleges</span>
-            </div>
-          </div>
-        </div>
-
-        {/* ── RIGHT: Contact Form Column ────────────────────────────────────── */}
-        <div className="lg:col-span-6 flex flex-col justify-center">
-          <div className="w-full bg-white/95 dark:bg-brand-dark/90/90 backdrop-blur-md border border-brand-dark/10 dark:border-brand-dark/50 rounded-lg shadow-xl p-6 md:p-8">
+        {/* ── Contact Form Column ────────────────────────────────────── */}
+        <div className="flex flex-col justify-center md:mt-6 lg:mt-10">
+          <div className="  bg-white/95 dark:bg-brand-dark/90/90 backdrop-blur-md border border-brand-dark/10 dark:border-brand-dark/50 rounded-lg shadow-xl p-6 md:p-8">
 
             {submitted ? (
               /* ── Success State ── */
@@ -200,7 +201,7 @@ export default function Contact() {
                     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
                   </svg>
                 </div>
-                <h3 className="font-heading font-black text-brand-dark dark:text-brand-light/95 text-xl uppercase tracking-wide">
+                <h3 className="font-heading font-black text-brand-dark dark:text-brand-light/95 text-xs uppercase tracking-wide">
                   Enquiry Submitted!
                 </h3>
                 <p className="text-brand-dark/50 dark:text-brand-light/60 font-sans text-sm font-medium leading-relaxed max-w-xs">
@@ -215,11 +216,11 @@ export default function Contact() {
               </div>
             ) : (
               /* ── Form ── */
-              <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-5 items-end">
+              <form onSubmit={handleSubmit} className="grid grid-cols-1 sm:grid-cols-2 gap-5 items-end lg:mx-10 mx-5">
 
                 {/* Form header */}
                 <div className="sm:col-span-2 mb-1">
-                  <h3 className="font-heading font-black text-brand-dark dark:text-brand-light/95 text-xl md:text-2xl uppercase tracking-wide">
+                  <h3 className="font-heading font-black text-brand-dark dark:text-brand-light/95 text-xs md:text-4xl uppercase tracking-wide">
                     Admission <span className="text-brand-red">Enquiry</span>
                   </h3>
                   <p className="text-xs font-sans text-brand-dark/40 mt-0.5">
@@ -377,7 +378,7 @@ export default function Contact() {
                       <option value="">
                         {form.campus ? "-- Select Grade --" : "-- Select Campus First --"}
                       </option>
-                      {gradesForCampus.map((g) => (
+                      {gradesForCampus.map((g: string) => (
                         <option key={g} value={g}>{g}</option>
                       ))}
                     </select>
@@ -420,6 +421,133 @@ export default function Contact() {
             )}
           </div>
         </div>
+
+      </div>
+      {/* Two-column layout — matches FAQ / ChiefMentor pattern exactly */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 mt-16 items-stretch">
+{/* ── RIGHT: Contact Form Column ────────────────────────────────────── */}
+        <div className="lg:col-span-6 flex flex-col justify-center">
+          <div className="w-full dark:bg-brand-dark/90/90 backdrop-blur-md border border-brand-dark/10 dark:border-brand-dark/50 rounded-xl shadow-xl p-6 md:p-8 space-y-6">
+            <div>
+              <h3 className="font-heading font-black text-brand-dark dark:text-brand-light/95 text-xs md:text-3xl uppercase tracking-wide">
+                Get In <span className="text-brand-red">Touch</span>
+              </h3>
+              <p className="text-xs font-sans text-brand-dark/40 dark:text-brand-light/50 mt-1">
+                Reach out to our corporate headquarters or admissions team directly.
+              </p>
+            </div>
+
+            <div className="space-y-6">
+              {/* Phone Numbers */}
+              <div className="flex items-start gap-4">
+                <div className="p-3 bg-brand-red/10 rounded-full text-brand-red mt-0.5">
+                  <Phone className="w-5 h-5" />
+                </div>
+                <div className="space-y-1">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-brand-dark/50 dark:text-brand-light/60 font-sans">
+                    Admission Helpdesk
+                  </h4>
+                  <div className="flex flex-col gap-1">
+                    <a href="tel:+916232396232" className="text-sm font-sans font-semibold text-brand-dark dark:text-brand-light hover:text-brand-red transition-colors">
+                      +91 62323 96232
+                    </a>
+                    <a href="tel:18008906019" className="text-sm font-sans font-semibold text-brand-dark dark:text-brand-light hover:text-brand-red transition-colors flex items-center gap-1.5">
+                      1800 890 6019 <span className="text-[10px] text-brand-dark/40 dark:text-brand-light/50 font-normal font-mono uppercase tracking-wider">(Toll-Free)</span>
+                    </a>
+                  </div>
+                </div>
+              </div>
+
+              {/* Emails */}
+              <div className="flex items-start gap-4">
+                <div className="p-3 bg-brand-red/10 rounded-full text-brand-red mt-0.5">
+                  <Mail className="w-5 h-5" />
+                </div>
+                <div className="space-y-1">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-brand-dark/50 dark:text-brand-light/60 font-sans">
+                    Email Support
+                  </h4>
+                  <a href="mailto:admissions@achariya.org" className="text-sm font-sans font-semibold text-brand-dark dark:text-brand-light hover:text-brand-red transition-colors">
+                    admissions@achariya.org
+                  </a>
+                </div>
+              </div>
+
+              {/* HQ Address */}
+              <div className="flex items-start gap-4">
+                <div className="p-3 bg-brand-red/10 rounded-full text-brand-red mt-0.5">
+                  <MapPin className="w-5 h-5" />
+                </div>
+                <div className="space-y-1">
+                  <h4 className="text-xs font-bold uppercase tracking-wider text-brand-dark/50 dark:text-brand-light/60 font-sans">
+                    Corporate Headquarters
+                  </h4>
+                  <p className="text-sm font-sans font-semibold text-brand-dark dark:text-brand-light leading-relaxed">
+                    Achariyapuram, Villianur,
+                    Puducherry – 605 110, India
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            {/* Social Media Links */}
+            <div className="pt-5 border-t border-brand-dark/10 dark:border-brand-dark/30">
+              <h4 className="text-xs font-bold uppercase tracking-wider text-brand-dark/50 dark:text-brand-light/60 font-sans mb-3.5">
+                Follow Our Journey
+              </h4>
+              <div className="flex items-center gap-3">
+                {[
+                  { name: "Facebook", icon: facebookIcon, href: "https://facebook.com/AchariyaABSMCBSEPondicherry" },
+                  { name: "Instagram", icon: instagramIcon, href: "https://instagram.com" },
+                  { name: "YouTube", icon: youtubeIcon, href: "https://youtube.com/c/AchariyaWorldClassEducation" },
+                  { name: "LinkedIn", icon: linkedinIcon, href: "https://linkedin.com" },
+                  { name: "X (Twitter)", icon: xIcon, href: "https://twitter.com/achariyaschools" }
+                ].map((social) => (
+                  <a
+                    key={social.name}
+                    href={social.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    title={social.name}
+                    className="flex items-center justify-center w-24 h-24 bg-brand-dark/5 dark:bg-brand-dark/40 hover:bg-brand-red/10 dark:hover:bg-brand-red/20 rounded-md transition-all duration-300 transform hover:scale-105"
+                  >
+                    <Image
+                      src={social.icon}
+                      alt={social.name}
+                      width={48}
+                      height={48}
+                      className="object-cover"
+                    />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+        {/* ── LEFT: Leaflet Map Column ──────────────────────────────────────── */}
+        <div className="lg:col-span-6 w-full flex flex-col justify-center group relative">
+          <div
+            className="w-full h-full min-h-[450px] lg:min-h-0 relative overflow-hidden shadow-2xl transition-all duration-300"
+            style={{ borderRadius: "16px" }}
+          >
+            <AchariyaMap />
+          </div>
+
+          {/* Legend below map */}
+          <div className="mt-4 flex items-center absolute top-2  right-4 shadow-lg z-20 gap-2 justify-center bg-white p-1 rounded-sm">
+            <div className="flex items-center gap-2">
+              <Image src={schoolPin} alt="school pin" width={20} height={20}/>
+              <span className="text-[10px] font-sans font-semibold text-brand-dark/50 uppercase tracking-wider">Schools</span>
+            </div>
+            <div>|</div>
+            <div className="flex items-center gap-2">
+              <Image src={collegePin} alt="college pin" width={20} height={20}/>
+              <span className="text-[10px] font-sans font-semibold text-brand-dark/50 uppercase tracking-wider">Colleges</span>
+            </div>
+          </div>
+        </div>
+
+        
 
       </div>
     </section>

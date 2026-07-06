@@ -1,7 +1,7 @@
 import React from "react";
 import FiveArtsDetail from "@/components/beyond-academics/FiveArtsDetail";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
-import bannerBg from "@/assets/images/bg/Beyond-academy-banner.jpg";
+import bannerBg from "@/assets/images/art-elements/five-art-elements.png";
 
 export const metadata = {
   title: "5 Arts Curriculum | ACHARIYA World Class Education",

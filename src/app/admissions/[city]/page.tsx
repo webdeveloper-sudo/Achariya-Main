@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { useParams } from "next/navigation";
@@ -58,6 +58,23 @@ const COUNTRY_CODES = [
 export default function SingleCityAdmissionPage() {
   const params = useParams();
   const rawCity = (params?.city as string) || "chennai";
+
+  const [dynamicSchools, setDynamicSchools] = useState<any[]>(allSchoolsData);
+
+  useEffect(() => {
+    async function loadSchools() {
+      try {
+        const res = await fetch("/api/schools");
+        const json = await res.json();
+        if (json.success && json.data && json.data.length > 0) {
+          setDynamicSchools(json.data);
+        }
+      } catch (err) {
+        // Fallback
+      }
+    }
+    loadSchools();
+  }, []);
   
   // Format city name nicely (e.g. tiruchirappalli -> Tiruchirappalli)
   const cityName = useMemo(() => {
@@ -69,10 +86,10 @@ export default function SingleCityAdmissionPage() {
 
   // Filter campuses inside the selected city (matching slugified district)
   const cityCampuses = useMemo(() => {
-    return allSchoolsData.filter(
+    return dynamicSchools.filter(
       (school) => slugify(school.district) === slugify(rawCity)
     );
-  }, [rawCity]);
+  }, [dynamicSchools, rawCity]);
 
   // Form states
   const [formData, setFormData] = useState({
@@ -83,9 +100,16 @@ export default function SingleCityAdmissionPage() {
     countryCode: "+91",
     mobile: "",
     email: "",
-    campus: cityCampuses[0]?.schoolName || "",
+    campus: "",
     message: "",
   });
+
+  useEffect(() => {
+    if (cityCampuses.length > 0 && !formData.campus) {
+      setFormData((prev) => ({ ...prev, campus: cityCampuses[0].schoolName }));
+    }
+  }, [cityCampuses, formData.campus]);
+
   const [submitted, setSubmitted] = useState(false);
   const [submitting, setSubmitting] = useState(false);
 

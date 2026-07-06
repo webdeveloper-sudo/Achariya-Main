@@ -13,7 +13,7 @@ export default function Infrastructure() {
   ];
 
   return (
-    <section id="infrastructure" className="py-16 md:py-24 border-t border-brand-dark/5 dark:border-brand-dark/60 bg-brand-dark/5/20 scroll-mt-20">
+    <section id="infrastructure" className="py-16 border-t border-brand-dark/5 dark:border-brand-dark/60 bg-brand-dark/5/20 scroll-mt-20">
       <div className="container mx-auto px-6">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
           

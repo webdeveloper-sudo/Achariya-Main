@@ -100,7 +100,7 @@ const tagColorMap: Record<string, string> = {
 // ─── Individual Lab Card — uniform 4/3 aspect ratio ───
 function LabCard({ lab }: { lab: LabItem }) {
   return (
-    <div className="relative overflow-hidden rounded-2xl group shadow-md hover:shadow-2xl transition-all duration-500 border border-brand-dark/5 dark:border-brand-dark/50 aspect-[4/3]">
+    <div className="relative overflow-hidden rounded-2xl group shadow-md hover:shadow-2xl transition-all duration-500 border border-brand-dark/5 dark:border-brand-dark/50 aspect-[4/2]">
       {/* Background image */}
       <div
         className="absolute inset-0 bg-cover bg-center transition-transform duration-700 ease-out group-hover:scale-105"

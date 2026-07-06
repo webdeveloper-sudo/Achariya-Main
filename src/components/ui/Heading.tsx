@@ -83,7 +83,7 @@ const Heading = ({
 
       {subtitle && (
         <p
-          className={`text-base md:text-lg font-medium leading-relaxed mt-2 ${subtitleColor}`}
+          className={`text-base md:text-[16px] font-medium leading-relaxed mt-2 ${subtitleColor}`}
         >
           {subtitle}
         </p>

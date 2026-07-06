@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState, useMemo } from "react";
+import React, { useState, useMemo, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { allSchoolsData } from "@/data/allSchoolsData";
 import { slugify } from "@/utils/slugify";
@@ -11,6 +11,23 @@ import cbse from "@/assets/images/achariya-logos/no_1_cbse_logo.png";
 export default function SelectSchool() {
   const router = useRouter();
 
+  const [dynamicSchools, setDynamicSchools] = useState<any[]>(allSchoolsData);
+
+  useEffect(() => {
+    async function loadSchools() {
+      try {
+        const res = await fetch("/api/schools");
+        const json = await res.json();
+        if (json.success && json.data && json.data.length > 0) {
+          setDynamicSchools(json.data);
+        }
+      } catch (err) {
+        // Fallback
+      }
+    }
+    loadSchools();
+  }, []);
+
   // State values for selection
   const [selectedBoard, setSelectedBoard] = useState("");
   const [selectedState, setSelectedState] = useState("");
@@ -19,40 +36,40 @@ export default function SelectSchool() {
 
   // 1. Unique Boards list from data
   const boards = useMemo(() => {
-    const list = allSchoolsData.map((s) => s.board).filter(Boolean);
+    const list = dynamicSchools.map((s) => s.board).filter(Boolean);
     return Array.from(new Set(list)).sort();
-  }, []);
+  }, [dynamicSchools]);
 
   // 2. States list filtered by selected Board
   const states = useMemo(() => {
-    const filtered = allSchoolsData.filter((s) => {
+    const filtered = dynamicSchools.filter((s) => {
       return !selectedBoard || s.board === selectedBoard;
     });
     const list = filtered.map((s) => s.state).filter(Boolean);
     return Array.from(new Set(list)).sort();
-  }, [selectedBoard]);
+  }, [dynamicSchools, selectedBoard]);
 
   // 3. Districts list filtered by selected Board & State
   const districts = useMemo(() => {
-    const filtered = allSchoolsData.filter((s) => {
+    const filtered = dynamicSchools.filter((s) => {
       const matchBoard = !selectedBoard || s.board === selectedBoard;
       const matchState = !selectedState || s.state === selectedState;
       return matchBoard && matchState;
     });
     const list = filtered.map((s) => s.district).filter(Boolean);
     return Array.from(new Set(list)).sort();
-  }, [selectedBoard, selectedState]);
+  }, [dynamicSchools, selectedBoard, selectedState]);
 
   // 4. Schools list filtered by selected Board, State & District
   const schools = useMemo(() => {
-    return allSchoolsData.filter((s) => {
+    return dynamicSchools.filter((s) => {
       const matchBoard = !selectedBoard || s.board === selectedBoard;
       const matchState = !selectedState || s.state === selectedState;
       const matchDistrict =
         !selectedDistrict || s.district === selectedDistrict;
       return matchBoard && matchState && matchDistrict;
     });
-  }, [selectedBoard, selectedState, selectedDistrict]);
+  }, [dynamicSchools, selectedBoard, selectedState, selectedDistrict]);
 
   // Handle parent changes and reset child selections
   const handleBoardChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -79,8 +96,8 @@ export default function SelectSchool() {
 
   // Find the selected school object to get route params
   const selectedSchool = useMemo(() => {
-    return allSchoolsData.find((s) => s.schoolCode === selectedSchoolCode);
-  }, [selectedSchoolCode]);
+    return dynamicSchools.find((s) => s.schoolCode === selectedSchoolCode);
+  }, [dynamicSchools, selectedSchoolCode]);
 
   const handleFindSchool = () => {
     if (!selectedSchool) return;

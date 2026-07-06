@@ -30,7 +30,7 @@ export const metadata = {
 
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 
-export default function WhyAchariyaPage() {
+export default function WhyAchariya() {
   const pillars = [
     {
       icon: (
@@ -94,8 +94,7 @@ export default function WhyAchariyaPage() {
 
   return (
     <main className="flex-1 flex flex-col bg-brand-dark/5/50 dark:bg-brand-dark/95/20">
-      {/* 1. HERO BANNER */}
-      <BannerAndBreadCrumb title="Why Choose ACHARIYA" img={bannerBg} />
+
 
       {/* 2. THE STORY SECTION (Two-Column Grid) */}
       <section className="py-16 md:py-24 container mx-auto px-6 relative">
@@ -106,8 +105,8 @@ export default function WhyAchariyaPage() {
               <Heading
                 smallTag="Our Philosophy"
                 title="A Legacy of Excellence in Education"
-                tagColor="text-brand-red dark:text-brand-yellow"
-                titleColor="text-brand-dark dark:text-white"
+                tagColor="text-brand-dark dark:text-brand-yellow"
+                titleColor="text-brand-red dark:text-white"
                 align="left"
               />
             </div>
@@ -232,73 +231,6 @@ export default function WhyAchariyaPage() {
                   </p>
                 </div>
               </div> */}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 3. INTERACTIVE STATS DISPLAY */}
-      <section className="py-16 bg-gradient-to-br from-brand-red-dark to-[#85080c] text-white relative overflow-hidden">
-        {/* Decorative Grid Pattern */}
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,#ffffff05_1px,transparent_1px),linear-gradient(to_bottom,#ffffff05_1px,transparent_1px)] bg-[size:24px_24px] pointer-events-none" />
-
-        {/* Radial highlight glow */}
-        <div className="absolute -top-40 -left-40 w-96 h-96 bg-brand-yellow/10 rounded-full blur-[100px] pointer-events-none" />
-        <div className="absolute -bottom-40 -right-40 w-96 h-96 bg-brand-magenta/25 rounded-full blur-[100px] pointer-events-none" />
-
-        <div className="container mx-auto px-6 relative z-10">
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-8 md:gap-12">
-            {stats.map((stat, i) => (
-              <div
-                key={i}
-                className="flex flex-col items-center text-center space-y-3 group"
-              >
-                <div className="w-12 h-12 rounded-full bg-white/10 flex items-center justify-center group-hover:bg-white/20 hover:scale-110 transition-all duration-300">
-                  {stat.icon}
-                </div>
-                <div className="space-y-1">
-                  <span className="block text-4xl md:text-5xl font-heading font-black text-brand-yellow tracking-tight group-hover:scale-105 transition-transform duration-200">
-                    {stat.value}
-                  </span>
-                  <span className="block text-xs md:text-sm font-semibold tracking-wider text-white/95 uppercase font-sans">
-                    {stat.label}
-                  </span>
-                </div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* 4. PREMIUM CALL TO ACTION */}
-      <section className="py-16 md:py-24 container mx-auto px-6 text-center">
-        <div className="max-w-3xl mx-auto bg-white dark:bg-brand-dark/90 border border-brand-dark/8 dark:border-brand-dark/50 rounded-3xl shadow-xl p-8 md:p-16 relative overflow-hidden group">
-          {/* Subtle decorations */}
-          <div className="absolute -left-12 -top-12 w-24 h-24 bg-brand-red/5 rounded-full blur-xl pointer-events-none" />
-          <div className="absolute -right-12 -bottom-12 w-24 h-24 bg-brand-yellow/5 rounded-full blur-xl pointer-events-none" />
-
-          <div className="space-y-6 relative z-10 flex flex-col items-center">
-            <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-red/10 text-brand-red dark:bg-brand-yellow/10 dark:text-brand-yellow text-xs font-bold font-mono tracking-widest uppercase">
-              <Sparkles size={12} /> Transform Your Child's Future
-            </span>
-
-            <h2 className="text-3xl md:text-4xl font-heading font-black uppercase text-brand-dark dark:text-white leading-tight">
-              Begin the Journey at ACHARIYA
-            </h2>
-
-            <p className="text-brand-dark/60 dark:text-brand-light/60 font-medium max-w-xl mx-auto leading-relaxed text-sm md:text-base">
-              Join the growing community of new age parents who chose
-              ACHARIYA&rsquo;s new age schooling for their children. Give your
-              child the choice for world-class education.
-            </p>
-
-            <div className="pt-4 flex flex-col sm:flex-row gap-4 justify-center">
-              <Button btnText="Select a Campus" link="/#find-campuses" />
-              <Button
-                btnText="Request Contact"
-                link="/#contact"
-                variant="secondary"
-              />
             </div>
           </div>
         </div>

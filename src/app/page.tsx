@@ -18,6 +18,7 @@ import OurChampions from "@/components/home/OurChampions";
 import DayAndBoardingSchools from "@/components/home/DayAndBoardingSchools";
 import CBSEachievers from "@/components/home/CBSEachievers";
 import Laboratories from "@/components/home/Laboratories";
+import Infrastructure from "@/components/beyond-academics/Infrastructure";
 
 
 
@@ -36,15 +37,19 @@ export default function Home() {
       <div id="find-campuses">
         <SelectSchool />
       </div>
-
-      {/* Achariya Schools And Colleges Section */}
-      <section>
-        <AchariyaSchoolsAndColleges />
+  <section>
+        <CBSEachievers />
       </section>
+   
 
       {/* Day & Boarding Schools Section */}
       <section>
         <DayAndBoardingSchools />
+      </section>
+
+         {/* Achariya Schools And Colleges Section */}
+      <section>
+        <AchariyaSchoolsAndColleges />
       </section>
 
       {/*Campus Section */}
@@ -55,6 +60,7 @@ export default function Home() {
         
         /> */}
 
+        <Infrastructure />
         <OurInfrastructrue />
       </section>
 
@@ -74,9 +80,7 @@ export default function Home() {
       <section>
         <AchievementsAndAwards />
       </section>
-      <section>
-        <CBSEachievers />
-      </section>
+    
       <section>
         <StandpointsWheel/> 
       </section>

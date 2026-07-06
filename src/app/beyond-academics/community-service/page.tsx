@@ -1,5 +1,6 @@
 import React from "react";
 import CommunityService from "@/components/beyond-academics/CommunityService";
+import CommunityGallery from "@/components/beyond-academics/CommunityGallery";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import bannerBg from "@/assets/images/bg/Beyond-academy-banner.jpg";
 
@@ -15,8 +16,9 @@ export default function CommunityServicePage() {
       <BannerAndBreadCrumb title="Community Service" img={bannerBg} />
 
       {/* Content wrapper */}
-      <div className="py-8 bg-white dark:bg-brand-dark">
+      <div className="py-8 bg-white dark:bg-brand-dark space-y-12">
         <CommunityService />
+        <CommunityGallery />
       </div>
     </main>
   );

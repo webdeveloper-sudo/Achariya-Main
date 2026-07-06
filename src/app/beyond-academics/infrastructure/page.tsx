@@ -1,5 +1,6 @@
 import React from "react";
 import Infrastructure from "@/components/beyond-academics/Infrastructure";
+import InfraGallery from "@/components/beyond-academics/InfraGallery";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import bannerBg from "@/assets/images/bg/Beyond-academy-banner.jpg";
 
@@ -15,8 +16,9 @@ export default function InfrastructurePage() {
       <BannerAndBreadCrumb title="School Infrastructure" img={bannerBg} />
 
       {/* Content wrapper */}
-      <div className="py-8 bg-white dark:bg-brand-dark">
+      <div className="py-8 bg-white dark:bg-brand-dark space-y-12">
         <Infrastructure />
+        <InfraGallery />
       </div>
     </main>
   );

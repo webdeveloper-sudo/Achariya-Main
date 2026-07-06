@@ -5,7 +5,9 @@ import { useEffect, useRef, useState, useCallback } from "react";
 import logo from "@/assets/images/achariya-logos/Achariya-Logo-01.png";
 import { Mail, PhoneCall, ChevronDown, ChevronRight } from "lucide-react";
 import { navConfig, NavItem } from "@/data/navConfig";
-
+import Link from "next/link";
+import bgRed from "@/assets/images/bg/New-banner-BG.jpg";
+import { slugify } from "@/utils/slugify";
 // ─────────────────────────────────────────────────────────────────────────────
 // Desktop: Recursive flyout submenu
 // ─────────────────────────────────────────────────────────────────────────────
@@ -24,7 +26,7 @@ function FlyoutMenu({ items, depth = 0 }: FlyoutMenuProps) {
       className={`
         w-[260px] bg-white dark:bg-[#1a1a1a]
         border border-brand-dark/8 dark:border-white/8
-        shadow-2xl rounded-xl py-1.5 scrollbar-thin
+        shadow-2xl rounded-md py-1.5 scrollbar-thin
         transition-all duration-200 ease-out
         ${hasAnySubmenus ? "overflow-visible" : "max-h-[600px] overflow-y-auto"}
       `}
@@ -60,7 +62,7 @@ function FlyoutItem({ item, depth }: { item: NavItem; depth: number }) {
   }, []);
 
   const baseLink =
-    "flex items-center justify-between gap-2 w-full px-4 py-2 text-[13px] font-medium font-sans text-brand-dark/75 dark:text-white/75 hover:text-brand-red dark:hover:text-brand-yellow hover:bg-brand-red/5 dark:hover:bg-white/5 transition-all duration-150 leading-tight";
+    "flex items-center justify-between gap-2 w-full px-4 py-2 text-[13px] font-medium font-sans text-brand-dark/75 dark:text-white/75 hover:text-brand-dark dark:hover:text-brand-yellow hover:bg-brand-red/10 dark:hover:bg-white/5 transition-all duration-150 leading-tight";
 
   // If item is a Category Header
   if (item.isHeader) {
@@ -76,9 +78,9 @@ function FlyoutItem({ item, depth }: { item: NavItem; depth: number }) {
   if (!hasChildren) {
     return (
       <li role="none">
-        <a href={item.href ?? "#"} role="menuitem" className={baseLink}>
+        <Link href={item.href ?? "#"} role="menuitem" className={baseLink}>
           <span className="flex-1 truncate">{item.label}</span>
-        </a>
+        </Link>
       </li>
     );
   }
@@ -92,14 +94,14 @@ function FlyoutItem({ item, depth }: { item: NavItem; depth: number }) {
       onMouseLeave={handleMouseLeave}
     >
       {item.href ? (
-        <a href={item.href} role="menuitem" className={baseLink}>
-          <span className="flex-1 truncate">{item.label}</span>
-          <ChevronRight size={13} className="flex-shrink-0 text-brand-dark/35 dark:text-white/35" />
-        </a>
+        <Link href={item.href} role="menuitem" className={baseLink}>
+          <span className="flex-1 truncate text-brand-dark">{item.label}</span>
+          <ChevronRight size={13} className="flex-shrink-0 text-brand-light/35 dark:text-white/35" />
+        </Link>
       ) : (
         <button role="menuitem" className={`${baseLink} cursor-default`} tabIndex={-1}>
           <span className="flex-1 text-left truncate">{item.label}</span>
-          <ChevronRight size={13} className="flex-shrink-0 text-brand-dark/35 dark:text-white/35" />
+          <ChevronRight size={13} className="flex-shrink-0 text-brand-light/35 dark:text-white/35" />
         </button>
       )}
 
@@ -135,11 +137,11 @@ function DesktopNavItem({
   const hasChildren = !!(item.children && item.children.length > 0);
 
   const labelCls = `
-    relative flex items-center gap-1 py-2 font-sans text-[14px] xl:text-[15px] font-bold tracking-wide
+    relative flex items-center gap-1 py-2 font-sans text-[14px] xl:text-[15px] font-semibold tracking-wide
     transition-colors duration-200 cursor-pointer whitespace-nowrap
     ${scrolled
       ? "text-brand-light hover:text-brand-yellow"
-      : "text-brand-dark dark:text-brand-light hover:text-brand-red dark:hover:text-brand-yellow"
+      : "text-brand-light dark:text-brand-light hover:text-brand-yellow dark:hover:text-brand-yellow"
     }
   `;
 
@@ -153,10 +155,10 @@ function DesktopNavItem({
 
   if (!hasChildren) {
     return (
-      <a href={item.href ?? "/"} className={`${labelCls} group`}>
+      <Link href={item.href ?? "/"} className={`${labelCls} group`}>
         {item.label}
         {underline}
-      </a>
+      </Link>
     );
   }
 
@@ -210,14 +212,14 @@ function MobileAccordionItem({
 
   if (!hasChildren) {
     return (
-      <a
+      <Link
         href={item.href ?? "#"}
         onClick={onClose}
         style={{ paddingLeft: `${indent + 4}px` }}
         className="block py-2 text-sm font-medium text-white/60 hover:text-brand-yellow transition-colors duration-200"
       >
         {item.label}
-      </a>
+      </Link>
     );
   }
 
@@ -252,14 +254,16 @@ function MobileAccordionItem({
         style={{ borderLeft: depth === 0 ? "1px solid rgba(255,255,255,0.12)" : undefined, marginLeft: `${indent + 14}px` }}
       >
         <div className="py-0.5 space-y-0">
-          {item.children!.map((child) => (
-            <MobileAccordionItem
-              key={child.label}
-              item={child}
-              depth={depth + 1}
-              onClose={onClose}
-            />
-          ))}
+          {item.children!
+            .filter((child) => child.label !== "Higher Education")
+            .map((child) => (
+              <MobileAccordionItem
+                key={child.label}
+                item={child}
+                depth={depth + 1}
+                onClose={onClose}
+              />
+            ))}
         </div>
       </div>
     </div>
@@ -273,6 +277,7 @@ function MobileAccordionItem({
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
+  const [menuItems, setMenuItems] = useState<NavItem[]>(navConfig);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 0);
@@ -286,18 +291,67 @@ export default function Navbar() {
     return () => { document.body.style.overflow = ""; };
   }, [isOpen]);
 
+  useEffect(() => {
+    async function loadSchools() {
+      try {
+        const res = await fetch("/api/schools");
+        const json = await res.json();
+        if (json.success && json.data && json.data.length > 0) {
+          const schools = json.data;
+          const getSchoolsByBoard = (boardName: string) => {
+            return schools
+              .filter((school: any) => school.board === boardName)
+              .map((school: any) => ({
+                label: school.shortName,
+                href: `/${slugify(school.state)}/${slugify(school.district)}/${slugify(school.shortName)}`,
+              }));
+          };
+          const getSchoolsByType = (type: string) => {
+            return schools
+              .filter((school: any) => school.type === type)
+              .map((school: any) => ({
+                label: school.shortName,
+                href: `/${slugify(school.state)}/${slugify(school.district)}/${slugify(school.shortName)}`,
+              }));
+          };
+          const newConfig = navConfig.map((item) => {
+            if (item.label === "Achariya Schools") {
+              return {
+                ...item,
+                children: [
+                  { label: "CBSE Schools", isHeader: true },
+                  ...getSchoolsByBoard("CBSE"),
+                  { label: "State Board Schools", isHeader: true },
+                  ...getSchoolsByBoard("State Board"),
+                  { label: "Primary Feeder Centers", isHeader: true },
+                  ...getSchoolsByType("FEEDER_CENTER"),
+                ],
+              };
+            }
+            return item;
+          });
+          setMenuItems(newConfig);
+        }
+      } catch (err) {
+        // Fallback
+      }
+    }
+    loadSchools();
+  }, []);
+
   const closeDrawer = useCallback(() => setIsOpen(false), []);
 
   return (
     <>
       {/* ── Top contact bar ─────────────────────────────────────────────── */}
       <div
-        className={`w-full py-2.5 transition-all duration-300 ${
-          scrolled
-            ? "bg-brand-red-dark/95 backdrop-blur-sm border-b border-white/5"
-            : "bg-brand-red-dark"
-        } text-brand-light`}
-      >
+        style={{
+          backgroundImage: `url(${bgRed.src})`,
+          backgroundPosition: "center",
+          backgroundSize: "cover"
+        }}
+        className={`w-full py-2.5 transition-all duration-300 text-brand-light`} 
+      > 
         <div className="container mx-auto px-6 flex flex-wrap justify-between md:justify-end items-center gap-y-2 text-xs md:text-sm font-medium">
           <div className="flex items-center gap-4">
             <div className="flex items-center gap-2">
@@ -331,17 +385,26 @@ export default function Navbar() {
       </div>
 
       {/* ── Main navbar ─────────────────────────────────────────────────── */}
-      <nav
+      {/* <nav
         aria-label="Main Navigation"
         className={`sticky top-0 z-[40] py-3 transition-all duration-300 backdrop-blur-md ${
           scrolled
             ? "bg-brand-red-dark text-brand-light shadow-lg border-b border-brand-red/10"
-            : "bg-white/95 dark:bg-brand-dark/95 md:bg-white/20 md:dark:bg-brand-dark/20 text-brand-dark dark:text-brand-light"
+            : "bg-white/95 dark:bg-brand-dark/95 md:bg-white/20 md:dark:bg-brand-dark/20 text-brand-light dark:text-brand-light"
         }`}
+      > */}
+      <nav
+        aria-label="Main Navigation"
+        style={{
+          backgroundImage: `url(${bgRed.src})`,
+          backgroundPosition: "center",
+          backgroundSize: "cover"
+        }}
+        className={`sticky top-0 z-[40] border-t border-white/30 text-brand-light py-3 transition-all duration-300`}
       >
         <div className="container mx-auto px-6 flex justify-between items-center">
           {/* Logo */}
-          <a
+          <Link
             href="/"
             className="hover:scale-105 transition-transform duration-250 flex items-center"
             aria-label="Achariya Home"
@@ -351,30 +414,37 @@ export default function Navbar() {
               width={68}
               height={68}
               alt="Achariya Logo"
-              className={`rounded-lg p-0.5 bg-white shadow-md transition-all duration-300 ${
-                scrolled ? "border border-brand-yellow/30" : "border border-brand-dark/5"
-              }`}
+              className="transition-all duration-300"
               priority
             />
-          </a>
+          </Link>
 
           {/* Desktop nav items */}
           <div className="hidden lg:flex items-center gap-4 xl:gap-6">
-            {navConfig.map((item) => (
+            {menuItems.map((item) => (
               <DesktopNavItem key={item.label} item={item} scrolled={scrolled} />
             ))}
           </div>
 
           {/* Hamburger button (visible on all sizes — opens mobile drawer) */}
+          {/* Contact Button for Desktop */}
+          <Link
+            href="/contact"
+            className="hidden lg:inline-flex items-center justify-center bg-brand-gold hover:bg-brand-gold/90 text-brand-dark font-sans font-semibold text-sm px-5 py-2.5 rounded-full shadow-sm hover:shadow-md transition-all duration-200 transform hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+          >
+            Contact
+          </Link>
+
+          {/* Hamburger button (visible on mobile/tablet — hidden on desktop lg+) */}
           <button
             onClick={() => setIsOpen(true)}
             aria-label="Open navigation menu"
             aria-expanded={isOpen}
             aria-controls="mobile-drawer"
-            className={`p-2 rounded-full border transition-all duration-300 focus:outline-none flex items-center justify-center cursor-pointer ${
+            className={`lg:hidden p-2 rounded-full border transition-all duration-300 focus:outline-none flex items-center justify-center cursor-pointer ${
               scrolled
                 ? "border-white/10 text-white hover:bg-white/10"
-                : "border-brand-dark/10 dark:border-white/10 text-brand-dark dark:text-white hover:bg-brand-dark/10 dark:hover:bg-white/10"
+                : "border-brand-dark/10 dark:border-white/10 text-brand-light dark:text-white hover:bg-brand-dark/10 dark:hover:bg-white/10"
             }`}
           >
             <svg
@@ -409,21 +479,25 @@ export default function Navbar() {
 
         {/* Drawer panel */}
         <div
-          className={`relative w-full max-w-[360px] bg-brand-dark text-white h-full flex flex-col shadow-2xl transition-transform duration-300 z-10 ${
+          className={`relative w-full max-w-[320px] bg-[#0c0c0e] border-l border-white/10 text-white h-full flex flex-col shadow-2xl transition-transform duration-300 z-10 ${
             isOpen ? "translate-x-0" : "translate-x-full"
           }`}
         >
           {/* Drawer header */}
-          <div className="flex justify-between items-center px-6 py-5 border-b border-white/8 flex-shrink-0">
-            <div className="flex items-center gap-3">
-              <div className="w-8 h-8 rounded-full border-2 border-brand-red flex items-center justify-center">
-                <div className="w-2.5 h-2.5 rounded-full bg-brand-red animate-pulse" />
-              </div>
+          <div className="flex justify-between items-center px-6 py-5 border-b border-white/10 flex-shrink-0">
+            <div className="flex items-center gap-3.5">
+              <Image
+                src={logo}
+                width={48}
+                height={48}
+                alt="Achariya Logo"
+                className="transition-all duration-300"
+              />
               <div>
-                <h4 className="font-heading font-black text-brand-red text-sm uppercase tracking-tight leading-none">
+                <h4 className="font-heading font-black text-white text-base uppercase tracking-tight leading-none">
                   ACHARIYA
                 </h4>
-                <p className="font-mono text-[8px] font-bold text-brand-yellow tracking-widest uppercase mt-0.5">
+                <p className="font-mono text-[9px] font-bold text-brand-yellow tracking-widest uppercase mt-1">
                   World Class Education
                 </p>
               </div>
@@ -431,7 +505,7 @@ export default function Navbar() {
             <button
               onClick={closeDrawer}
               aria-label="Close menu"
-              className="p-2 rounded-full hover:bg-white/8 transition-colors duration-200 text-white/40 hover:text-white focus:outline-none cursor-pointer"
+              className="p-2 rounded-full hover:bg-white/10 transition-colors duration-200 text-white/40 hover:text-white focus:outline-none cursor-pointer"
             >
               <svg
                 className="w-5 h-5"
@@ -452,14 +526,16 @@ export default function Navbar() {
             </p>
             <nav aria-label="Mobile navigation">
               <div className="space-y-0.5">
-                {navConfig.map((item) => (
-                  <MobileAccordionItem
-                    key={item.label}
-                    item={item}
-                    depth={0}
-                    onClose={closeDrawer}
-                  />
-                ))}
+                {menuItems
+                  .filter((item) => item.label !== "Achariya Schools")
+                  .map((item) => (
+                    <MobileAccordionItem
+                      key={item.label}
+                      item={item}
+                      depth={0}
+                      onClose={closeDrawer}
+                    />
+                  ))}
               </div>
             </nav>
           </div>

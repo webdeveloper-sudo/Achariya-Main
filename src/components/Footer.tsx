@@ -1,8 +1,26 @@
 "use client";
 
+import React, { useState, useEffect } from "react";
 import { allSchoolsData } from "@/data/allSchoolsData";
 
 export default function Footer() {
+  const [schools, setSchools] = useState<any[]>(allSchoolsData);
+
+  useEffect(() => {
+    async function loadSchools() {
+      try {
+        const res = await fetch("/api/schools");
+        const json = await res.json();
+        if (json.success && json.data && json.data.length > 0) {
+          setSchools(json.data);
+        }
+      } catch (err) {
+        // Safe fallback is allSchoolsData
+      }
+    }
+    loadSchools();
+  }, []);
+
   const socialLinks = [
     {
       name: "Facebook",
@@ -123,7 +141,7 @@ export default function Footer() {
             ACHARIYA Group Campuses
           </h4>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-x-6 gap-y-3.5 text-xs sm:text-sm font-medium">
-            {allSchoolsData.map((school) => (
+            {schools.map((school) => (
               <a
                 key={school.id}
                 href={school.website || "#"}

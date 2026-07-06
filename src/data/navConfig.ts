@@ -9,12 +9,20 @@ export interface NavItem {
 }
 
 // Helper to build class/subject items
-const NCERTclassItems = (from: number, to: number, baseHref: string): NavItem[] =>
+const NCERTclassItems = (
+  from: number,
+  to: number,
+  baseHref: string,
+): NavItem[] =>
   Array.from({ length: to - from + 1 }, (_, i) => ({
     label: `NCERT Solutions For Class ${from + i}`,
     href: `${baseHref}/class-${from + i}`,
   }));
-const CBSEclassItems = (from: number, to: number, baseHref: string): NavItem[] =>
+const CBSEclassItems = (
+  from: number,
+  to: number,
+  baseHref: string,
+): NavItem[] =>
   Array.from({ length: to - from + 1 }, (_, i) => ({
     label: `CBSE Syllabus For Class ${from + i}`,
     href: `${baseHref}/class-${from + i}`,
@@ -55,7 +63,7 @@ export const navConfig: NavItem[] = [
       { label: "Contact Us", href: "/contact" },
       { label: "Why Choose Achariya", href: "/why-achariya" },
       { label: "Chief Mentor", href: "/chief-mentor" },
-           { label: "Help Desk", href: "/help-desk" },
+      { label: "Help Desk", href: "/help-desk" },
     ],
   },
 
@@ -68,7 +76,10 @@ export const navConfig: NavItem[] = [
       { label: "Admission in Cuddalore", href: "/admissions/cuddalore" },
       { label: "Admission in Coimbatore", href: "/admissions/coimbatore" },
       { label: "Admission in Erode", href: "/admissions/erode" },
-      { label: "Admission in Tiruchirappalli", href: "/admissions/tiruchirappalli" },
+      {
+        label: "Admission in Tiruchirappalli",
+        href: "/admissions/tiruchirappalli",
+      },
       { label: "Admission in Karaikal", href: "/admissions/karaikal" },
       { label: "Admission in Villupuram", href: "/admissions/villupuram" },
     ],
@@ -150,13 +161,13 @@ export const navConfig: NavItem[] = [
 
   // ── Trending @ Achariya ───────────────────────────────────────────────────
   {
-    label: "Trending @ Achariya",
+    label: "Trending@Achariya",
     children: [
-       { label: "Blogs", href: "/blogs" },
-      { label: "Events", href: "/trending/events" },
-      { label: "Activities", href: "/trending/activities" },
-            { label: "Help Desk", href: "/help-desk" },
-
+      { label: "Blogs", href: "/blogs" },
+      { label: "Events", href: "/trending-achariya/events" },
+       { label: "Celebrations", href: "/beyond-academics/celebration" },
+      { label: "Activities", href: "/trending-achariya/activities" },
+      { label: "Help Desk", href: "/help-desk" },
     ],
   },
 
@@ -164,19 +175,56 @@ export const navConfig: NavItem[] = [
   {
     label: "Academics",
     children: [
-      { label: "Overview", href: "/academics#overview" },
-      { label: "Methodology & Learning Styles", href: "/academics#methodology" },
-      { label: "Curriculum", href: "/academics#curriculum" },
-      { label: "Higher Education", href: "/academics#higher-education" },
-      { label: "Faculty", href: "/academics#faculty" },
-      { label: "Technology", href: "/academics#technology" },
-      { label: "Library", href: "/academics#library" },
-      { label: "Career Guidance", href: "/academics#career-guidance" },
-      { label: "Results", href: "/academics#results" },
-      { label: "JAIHO", href: "/academics#jaiho" },
-      { label: "Icon Academy", href: "/academics#icon-academy" },
-      { label: "Miway Labs", href: "/academics#miway-labs" },
-      { label: "Wow in Me", href: "/academics#wow-in-me" },
+      // { label: "Overview", href: "/academics#overview" },
+      { label: "Curriculum", href: "/academics/curriculam" },
+      {
+        label: "CBSE Syllabus 2026–27",
+        children: CBSEclassItems(1, 12, "/study-materials/cbse-syllabus"),
+      },
+      {
+        label: "Learning Concepts",
+        children: [
+          { label: "Maths Concepts", href: "/study-materials/concepts/maths" },
+          { label: "EVS Concepts", href: "/study-materials/concepts/evs" },
+          {
+            label: "Science Concepts",
+            href: "/study-materials/concepts/science",
+          },
+          {
+            label: "English Concepts",
+            href: "/study-materials/concepts/english",
+          },
+          { label: "Physics", href: "/study-materials/concepts/physics" },
+          { label: "Chemistry", href: "/study-materials/concepts/chemistry" },
+          { label: "Biology", href: "/study-materials/concepts/biology" },
+        ],
+      },
+      {
+        label: "Methodology & Learning Styles",
+        href: "/academics/methods-and-learning-styles",
+      },
+      { label: "Higher Education", href: "/academics/higher-education" },
+      // { label: "Faculty", href: "/academics#faculty" },
+      { label: "Advanced Labs", href: "/academics/advanced-laboratories" },
+      // { label: "Results", href: "/academics#results" },
+      {
+        label: "Academic Initiatives",
+        children: [
+          { label: "JAIHO", href: "/academics/academic-initiatives/jaiho" },
+          {
+            label: "Icon Academy",
+            href: "/academics/academic-initiatives/icon-academy",
+          },
+          {
+            label: "Miway Labs",
+            href: "/academics/academic-initiatives/miway",
+          },
+          {
+            label: "Wow in Me",
+            href: "/academics/academic-initiatives/wow-in-me",
+          },
+        ],
+      },
     ],
   },
 
@@ -184,13 +232,18 @@ export const navConfig: NavItem[] = [
   {
     label: "Beyond Academics",
     children: [
-      { label: "Sports", href: "/beyond-academics/sports" },
-      { label: "5 Arts Curriculum", href: "/beyond-academics/five-arts" },
       { label: "Infrastructure", href: "/beyond-academics/infrastructure" },
-      { label: "Hostel", href: "/beyond-academics/hostel" },
+      { label: "Sports", href: "/beyond-academics/sports" },
       { label: "Transport", href: "/beyond-academics/transport" },
-      { label: "Community Service", href: "/beyond-academics/community-service" },
-      { label: "Celebration", href: "/beyond-academics/celebration" },
+      { label: "Hostel", href: "/beyond-academics/hostel" },
+
+      // { label: "Career Guidance", href: "/academics#career-guidance" },
+      { label: "5 Arts Curriculum", href: "/beyond-academics/five-arts" },
+      {
+        label: "Community Service",
+        href: "/beyond-academics/community-service",
+      },
+     
     ],
   },
 ];

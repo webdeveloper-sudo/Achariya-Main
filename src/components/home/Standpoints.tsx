@@ -38,9 +38,10 @@ export default function StandpointsWheel() {
   return (
     <section className="w-full py-10">
       <div className="container mx-auto px-4">
-        <div className="grid lg:grid-cols-2 gap-12 items-center">
+        <div className="grid lg:grid-cols-12 gap-12 items-center">
           {/* LEFT GRID */}
-          <div className="relative w-full max-w-[650px] mx-auto aspect-square">
+         <div className="lg:col-span-7">
+           <div className="relative w-full max-w-[650px] mx-auto aspect-square">
             {/* ================= TOP LEFT ================= */}
             <div
               className="
@@ -297,9 +298,11 @@ export default function StandpointsWheel() {
               </div>
             </div>
           </div>
+         </div>
 
           {/* RIGHT GRID */}
-          <div className="flex flex-col justify-center h-full">
+         <div className="lg:col-span-5">
+           <div className="flex flex-col justify-center h-full">
             <Heading
               smallTag="Core Philosophy"
               title="ACHARIYA VALUES"
@@ -337,6 +340,7 @@ export default function StandpointsWheel() {
               })}
             </div>
           </div>
+         </div>
         </div>
       </div>
     </section>

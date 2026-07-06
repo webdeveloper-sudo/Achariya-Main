@@ -4,6 +4,7 @@ import Heading from "@/components/ui/Heading";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import bannerBg from "@/assets/images/sports/Sports.jpg";
 import { Trophy, Star, ShieldCheck, Dumbbell, Compass, Award } from "lucide-react";
+import SportsGallery from "@/components/beyond-academics/SportsGallery";
 
 export const metadata = {
   title: "Sports & Physical Education | ACHARIYA Sports Academies",
@@ -14,26 +15,26 @@ const sportsAcademies = [
   {
     title: "Cricket Academy",
     desc: "Equipped with professional nets, bowling machines, and matches on standard pitches guided by expert coaches.",
-    image: "https://images.unsplash.com/photo-1531415080290-bc98545ab3ef?q=80&w=600&auto=format&fit=crop",
-    icon: <Trophy className="w-5 h-5 text-brand-red" />,
+    image: "https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=600&auto=format&fit=crop",
+    icon: <Trophy className="w-7 h-7 text-brand-red" />,
   },
   {
     title: "Football Academy",
     desc: "Lush green grass fields for technical skill development, tactical play, teamwork, and competitive matches.",
-    image: "https://images.unsplash.com/photo-1508098682722-e99c43a406b2?q=80&w=600&auto=format&fit=crop",
-    icon: <Dumbbell className="w-5 h-5 text-brand-magenta" />,
+    image: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=600&auto=format&fit=crop",
+    icon: <Dumbbell className="w-7 h-7 text-brand-magenta" />,
   },
   {
     title: "Track & Field",
     desc: "Dedicated tracks for sprint training, high jump, long jump, and specialized endurance routines.",
     image: "https://images.unsplash.com/photo-1476480862126-209bfaa8edc8?q=80&w=600&auto=format&fit=crop",
-    icon: <Star className="w-5 h-5 text-brand-gold" />,
+    icon: <Star className="w-7 h-7 text-brand-gold" />,
   },
   {
     title: "Martial Arts",
     desc: "Specialized training sessions in Karate and Taekwondo focused on building balance, self-defense, and inner control.",
     image: "https://images.unsplash.com/photo-1555597673-b21d5c935865?q=80&w=600&auto=format&fit=crop",
-    icon: <ShieldCheck className="w-5 h-5 text-emerald-500" />,
+    icon: <ShieldCheck className="w-7 h-7 text-emerald-500" />,
   },
 ];
 
@@ -87,14 +88,14 @@ export default function SportsPage() {
               <div className="p-5 flex-1 flex flex-col justify-between space-y-4">
                 <div className="space-y-2">
                   <div className="flex items-center gap-2">
-                    <div className="w-8 h-8 rounded-lg bg-brand-red/5 dark:bg-brand-yellow/5 flex items-center justify-center flex-shrink-0">
+                    <div className="w-10 h-10 rounded-lg bg-brand-red/5 dark:bg-brand-yellow/5 flex items-center justify-center flex-shrink-0">
                       {academy.icon}
                     </div>
-                    <h3 className="font-heading font-black text-brand-dark dark:text-white uppercase text-sm tracking-wide">
+                    <h3 className="font-heading font-semibold text-brand-dark dark:text-white uppercase text-xl tracking-wide">
                       {academy.title}
                     </h3>
                   </div>
-                  <p className="font-sans text-xs text-brand-dark/60 dark:text-brand-light/60 leading-relaxed">
+                  <p className="font-sans text-[14px] text-brand-dark/70 dark:text-brand-light/60 leading-relaxed">
                     {academy.desc}
                   </p>
                 </div>
@@ -133,7 +134,7 @@ export default function SportsPage() {
               ].map((stat, index) => (
                 <div
                   key={index}
-                  className="bg-brand-light/20 dark:bg-brand-dark/40 border border-brand-dark/5 dark:border-white/5 rounded-2xl p-6 text-center space-y-1"
+                  className="bg-brand-light/20 dark:bg-brand-dark/40 border border-brand-dark/20 dark:border-white/5 rounded-2xl p-6 text-center space-y-1"
                 >
                   <span className="block text-2xl md:text-3xl font-black text-brand-red dark:text-brand-yellow font-heading">
                     {stat.count}
@@ -146,6 +147,10 @@ export default function SportsPage() {
             </div>
           </div>
         </div>
+      </section>
+
+      <section className="py-16 container mx-auto">
+        <SportsGallery/>
       </section>
     </main>
   );

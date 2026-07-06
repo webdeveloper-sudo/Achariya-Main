@@ -20,8 +20,8 @@ export default function Methodology() {
           
           {/* Left Column: Premium Image & ICON Roles */}
           <div className="lg:col-span-5 space-y-6 order-last lg:order-first">
-            <div className="relative group rounded-3xl overflow-hidden shadow-xl bg-white dark:bg-brand-dark/90 border border-brand-dark/8 dark:border-brand-dark/50 p-3">
-              <div className="relative aspect-[4/3] rounded-2xl overflow-hidden">
+            <div className="relative group rounded-xl overflow-hidden shadow-xl bg-white dark:bg-brand-dark/90 border border-brand-dark/8 dark:border-brand-dark/50 p-3">
+              <div className="relative aspect-[4/3] rounded-xl overflow-hidden">
                 <Image
                   src={methodologyImg}
                   alt="Achariya Learning Styles & Methodology"
@@ -40,23 +40,23 @@ export default function Methodology() {
             </div>
 
             {/* Interactive ICON Roles box */}
-            <div className="bg-white dark:bg-brand-dark/90/60 border border-brand-dark/8 dark:border-brand-dark/50/80 rounded-3xl p-6 shadow-sm space-y-4">
-              <h3 className="font-heading font-black text-sm uppercase tracking-wider text-brand-dark/80 dark:text-brand-light/90 border-b border-brand-dark/5 dark:border-brand-dark/50 pb-2 flex items-center gap-2">
-                <Compass className="w-4 h-4 text-brand-red animate-spin-slow" />
+            <div className="bg-white dark:bg-brand-dark/90/60 border border-brand-dark/20 dark:border-brand-dark/50/80 rounded-xl p-6 shadow-sm space-y-4">
+              <h3 className="font-heading font-semibold text-xl capitalize text-brand-dark/80 dark:text-brand-light/90 border-b border-brand-dark/5 dark:border-brand-dark/50 pb-2 flex items-center gap-2">
+                <Compass className="w-8 h-8 mr-3 text-brand-red animate-spin-slow" />
                 ICON-Based Learning Roles
               </h3>
               
               <div className="space-y-3">
                 {iconRoles.map((role, idx) => (
-                  <div key={idx} className="flex items-start gap-3 group">
-                    <span className="w-5 h-5 rounded-full bg-brand-red/10 text-brand-red text-xs font-bold flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-brand-red group-hover:text-white transition-colors duration-200">
+                  <div key={idx} className="flex items-start gap-6 group">
+                    <span className="w-8 h-8 rounded-full bg-brand-red/10 text-brand-red text-sm font-bold flex items-center justify-center flex-shrink-0 mt-0.5 group-hover:bg-brand-red group-hover:text-white transition-colors duration-200">
                       {idx + 1}
                     </span>
                     <div>
-                      <h4 className="text-xs font-bold text-brand-dark/70 dark:text-brand-light/90 uppercase tracking-wide">
+                      <h4 className="text-lg font-bold text-brand-dark/80 dark:text-brand-light/90 capitalize ">
                         {role.name}
                       </h4>
-                      <p className="text-[11px] text-brand-dark/40 dark:text-brand-light/45 font-medium">
+                      <p className="text-[14px] text-brand-dark/40 dark:text-brand-light/45 font-medium">
                         {role.role}
                       </p>
                     </div>
@@ -76,7 +76,7 @@ export default function Methodology() {
               align="left"
             />
 
-            <div className="space-y-6 text-brand-dark/60 dark:text-brand-light/60 font-medium leading-relaxed text-sm md:text-base">
+            <div className="space-y-6 text-brand-dark/70  leading-relaxed text-[16px] ">
               <p>
                 The Achariya methodology is deeply rooted in holistic and futuristic education that nurtures the 
                 body, mind, and spirit of every learner. At its core, Achariya believes in individualized learning paths, 

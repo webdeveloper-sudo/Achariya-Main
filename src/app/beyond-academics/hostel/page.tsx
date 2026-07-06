@@ -1,5 +1,6 @@
 import React from "react";
 import Hostel from "@/components/beyond-academics/Hostel";
+import HostelGallery from "@/components/beyond-academics/HostelGallery";
 import BannerAndBreadCrumb from "@/components/ui/BannerAndBreadCrumb";
 import bannerBg from "@/assets/images/bg/Beyond-academy-banner.jpg";
 
@@ -15,8 +16,9 @@ export default function HostelPage() {
       <BannerAndBreadCrumb title="Hostel Facilities" img={bannerBg} />
 
       {/* Content wrapper */}
-      <div className="py-8 bg-white dark:bg-brand-dark">
+      <div className="py-8 bg-white dark:bg-brand-dark space-y-12">
         <Hostel />
+        <HostelGallery />
       </div>
     </main>
   );

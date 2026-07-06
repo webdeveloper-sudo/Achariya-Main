@@ -52,7 +52,7 @@ const BannerAndBreadCrumb = ({ title = "Page Title", img }: BannerAndBreadCrumbP
           flex flex-wrap items-center gap-1.5 md:gap-2 z-20
         "
       >
-        <Link href="/" className="hover:text-brand-yellow transition-colors duration-150">
+        <Link href="/" className="hover:text-brand-red text-white/60 transition-colors duration-150">
           Home
         </Link>
 
@@ -63,12 +63,12 @@ const BannerAndBreadCrumb = ({ title = "Page Title", img }: BannerAndBreadCrumbP
           const routePath = "/" + pathnames.slice(0, index + 1).join("/");
 
           return isLast ? (
-            <span key={name} className="capitalize text-brand-yellow font-black">
+            <span key={name} className="capitalize text-brand-light font-bold">
               {name.replace(/-/g, " ")}
             </span>
           ) : (
             <span key={name} className="flex items-center gap-1.5 md:gap-2">
-              <Link href={routePath} className="capitalize hover:text-brand-yellow transition-colors duration-150 text-white/80">
+              <Link href={routePath} className="capitalize hover:text-brand-red transition-colors duration-150 text-white/60">
                 {name.replace(/-/g, " ")}
               </Link>
               <span className="text-white/40">/</span>
