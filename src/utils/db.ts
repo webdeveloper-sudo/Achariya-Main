@@ -1,4 +1,4 @@
-import { PrismaClient } from "../generated/client3";
+import { PrismaClient } from "@prisma/client";
 import fs from "fs";
 import path from "path";
 import { hashPassword } from "./auth";
