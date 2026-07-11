@@ -1,41 +1,153 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useState, useEffect, useMemo } from "react";
+import { allSchoolsData } from "@/data/allSchoolsData";
 
-export default function AdmissionForm({ schoolName }: { schoolName: string }) {
+interface AdmissionFormProps {
+  defaultRegion?: string;
+  defaultCampus?: string;
+  sourcePage?: string;
+}
+
+export default function AdmissionForm({
+  defaultRegion = "",
+  defaultCampus = "",
+  sourcePage = "home"
+}: AdmissionFormProps) {
+  // Get unique districts from allSchoolsData for the dropdown
+  const uniqueDistricts = useMemo(() => {
+    return Array.from(new Set(allSchoolsData.map((s) => s.district))).sort();
+  }, []);
+
   const [formData, setFormData] = useState({
     studentName: "",
     parentName: "",
     phone: "",
     email: "",
     grade: "",
+    region: "",
+    campus: "",
     message: "",
   });
-  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
 
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>) => {
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+  const [errorMessage, setErrorMessage] = useState("");
+
+  // Initialize default values
+  useEffect(() => {
+    // Attempt to match defaultRegion (case-insensitive)
+    let matchedRegion = "";
+    if (defaultRegion) {
+      const match = uniqueDistricts.find(
+        (d) => d.toLowerCase() === defaultRegion.toLowerCase()
+      );
+      if (match) matchedRegion = match;
+    }
+
+    // Attempt to match defaultCampus (match schoolName or shortName or schoolCode)
+    let matchedCampus = "";
+    if (defaultCampus) {
+      const school = allSchoolsData.find(
+        (s) =>
+          s.schoolName.toLowerCase() === defaultCampus.toLowerCase() ||
+          s.shortName.toLowerCase() === defaultCampus.toLowerCase() ||
+          s.schoolCode.toLowerCase() === defaultCampus.toLowerCase()
+      );
+      if (school) {
+        matchedCampus = school.schoolName;
+        // If campus is found but region wasn't set, auto-set region from school
+        if (!matchedRegion) {
+          matchedRegion = school.district;
+        }
+      }
+    }
+
+    setFormData((prev) => ({
+      ...prev,
+      region: matchedRegion,
+      campus: matchedCampus
+    }));
+  }, [defaultRegion, defaultCampus, uniqueDistricts]);
+
+  // Filter campuses based on selected region
+  const filteredCampuses = useMemo(() => {
+    if (!formData.region) return [];
+    return allSchoolsData.filter(
+      (s) => s.district.toLowerCase() === formData.region.toLowerCase()
+    );
+  }, [formData.region]);
+
+  // Reset campus selection if it's not valid for the new region
+  useEffect(() => {
+    if (formData.region) {
+      const isValid = filteredCampuses.some((s) => s.schoolName === formData.campus);
+      if (!isValid) {
+        setFormData((prev) => ({
+          ...prev,
+          campus: filteredCampuses[0]?.schoolName || ""
+        }));
+      }
+    } else {
+      setFormData((prev) => ({ ...prev, campus: "" }));
+    }
+  }, [formData.region, filteredCampuses, formData.campus]);
+
+  const handleChange = (
+    e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
+  ) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
   };
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!formData.studentName || !formData.parentName || !formData.phone || !formData.grade) {
+    setErrorMessage("");
+
+    if (
+      !formData.studentName ||
+      !formData.parentName ||
+      !formData.phone ||
+      !formData.grade ||
+      !formData.region ||
+      !formData.campus
+    ) {
       alert("Please fill in all required fields.");
       return;
     }
+
     setStatus("submitting");
-    setTimeout(() => {
-      setStatus("success");
-      setFormData({
-        studentName: "",
-        parentName: "",
-        phone: "",
-        email: "",
-        grade: "",
-        message: "",
+
+    try {
+      const res = await fetch("/api/enquiries", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          ...formData,
+          sourcePage
+        })
       });
-    }, 1500);
+
+      const json = await res.json();
+      if (json.success) {
+        setStatus("success");
+        setFormData({
+          studentName: "",
+          parentName: "",
+          phone: "",
+          email: "",
+          grade: "",
+          region: "",
+          campus: "",
+          message: "",
+        });
+      } else {
+        setStatus("error");
+        setErrorMessage(json.error || "Failed to submit enquiry.");
+      }
+    } catch (err) {
+      setStatus("error");
+      setErrorMessage("Network error. Please try again later.");
+    }
   };
 
   if (status === "success") {
@@ -47,10 +159,10 @@ export default function AdmissionForm({ schoolName }: { schoolName: string }) {
           </svg>
         </div>
         <h3 className="font-heading font-bold text-xl text-brand-dark/95 dark:text-brand-light/95">
-          Enquiry Submitted!
+          Enquiry Registered!
         </h3>
         <p className="text-sm text-brand-dark/50 dark:text-brand-light/60 font-medium">
-          Thank you for your interest in {schoolName}. Our admissions officer will contact you shortly.
+          Thank you for your interest. Our admissions officer will contact you shortly.
         </p>
         <button
           onClick={() => setStatus("idle")}
@@ -70,6 +182,12 @@ export default function AdmissionForm({ schoolName }: { schoolName: string }) {
       <p className="text-xs text-brand-dark/50 dark:text-brand-light/60 font-medium mb-6">
         Fill out this form to request admission details.
       </p>
+
+      {status === "error" && (
+        <div className="p-3 bg-brand-red/10 border border-brand-red/20 text-brand-red rounded-xl text-xs font-bold mb-4">
+          {errorMessage}
+        </div>
+      )}
 
       <form onSubmit={handleSubmit} className="space-y-4 font-sans text-sm">
         {/* Student Name */}
@@ -116,7 +234,7 @@ export default function AdmissionForm({ schoolName }: { schoolName: string }) {
               value={formData.phone}
               onChange={handleChange}
               required
-              placeholder="e.g. +91 98765 43210"
+              placeholder="e.g. 9876543210"
               className="w-full px-4 py-2.5 bg-brand-dark/5 dark:bg-brand-dark/95 border border-brand-dark/10 dark:border-brand-dark/50 rounded-xl text-brand-dark dark:text-brand-light/90 focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent font-medium transition-all"
             />
           </div>
@@ -137,6 +255,65 @@ export default function AdmissionForm({ schoolName }: { schoolName: string }) {
           </div>
         </div>
 
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+          {/* Region */}
+          <div>
+            <label className="block text-xs font-bold text-brand-dark/60 dark:text-brand-light/60 uppercase tracking-wider mb-1">
+              Admission Region *
+            </label>
+            <div className="relative">
+              <select
+                name="region"
+                value={formData.region}
+                onChange={handleChange}
+                required
+                className="w-full px-4 py-2.5 bg-brand-dark/5 dark:bg-brand-dark/95 border border-brand-dark/10 dark:border-brand-dark/50 rounded-xl text-brand-dark dark:text-brand-light/90 appearance-none focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent font-semibold cursor-pointer transition-all"
+              >
+                <option value="">Select Region</option>
+                {uniqueDistricts.map((d) => (
+                  <option key={d} value={d}>
+                    {d}
+                  </option>
+                ))}
+              </select>
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-brand-dark/40">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+          </div>
+
+          {/* Campus */}
+          <div>
+            <label className="block text-xs font-bold text-brand-dark/60 dark:text-brand-light/60 uppercase tracking-wider mb-1">
+              Select School Campus *
+            </label>
+            <div className="relative">
+              <select
+                name="campus"
+                value={formData.campus}
+                onChange={handleChange}
+                required
+                disabled={!formData.region}
+                className="w-full px-4 py-2.5 bg-brand-dark/5 dark:bg-brand-dark/95 border border-brand-dark/10 dark:border-brand-dark/50 rounded-xl text-brand-dark dark:text-brand-light/90 appearance-none focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent font-semibold cursor-pointer transition-all disabled:opacity-55 disabled:cursor-not-allowed"
+              >
+                <option value="">Select Campus</option>
+                {filteredCampuses.map((s) => (
+                  <option key={s.id} value={s.schoolName}>
+                    {s.shortName} ({s.board})
+                  </option>
+                ))}
+              </select>
+              <div className="absolute right-4 top-1/2 -translate-y-1/2 pointer-events-none text-brand-dark/40">
+                <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M19 9l-7 7-7-7" />
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
         {/* Grade */}
         <div>
           <label className="block text-xs font-bold text-brand-dark/60 dark:text-brand-light/60 uppercase tracking-wider mb-1">
@@ -151,8 +328,8 @@ export default function AdmissionForm({ schoolName }: { schoolName: string }) {
               className="w-full px-4 py-2.5 bg-brand-dark/5 dark:bg-brand-dark/95 border border-brand-dark/10 dark:border-brand-dark/50 rounded-xl text-brand-dark dark:text-brand-light/90 appearance-none focus:outline-none focus:ring-2 focus:ring-brand-red focus:border-transparent font-semibold cursor-pointer transition-all"
             >
               <option value="">Select Grade</option>
-              <option value="Pre-Montessory">Pre-Montessori / Play Group</option>
-              <option value="Montessory">Montessori (1, 2, 3)</option>
+              <option value="Pre-Montessori">Pre-Montessori / Play Group</option>
+              <option value="Montessori">Montessori (1, 2, 3)</option>
               <option value="Kindergarten">Kindergarten (LKG, UKG)</option>
               <option value="Primary">Primary (Grades 1 - 5)</option>
               <option value="Middle School">Middle School (Grades 6 - 8)</option>

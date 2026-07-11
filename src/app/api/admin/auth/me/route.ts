@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { cookies } from "next/headers";
 import { verifySessionToken } from "@/utils/session";
+import { dbConnect, prisma } from "@/utils/db";
 
 export async function GET() {
   try {
@@ -22,7 +23,26 @@ export async function GET() {
       );
     }
 
-    return NextResponse.json({ success: true, email: payload.email });
+    await dbConnect();
+    const admin = await prisma.admin.findUnique({
+      where: { email: payload.email },
+      select: {
+        id: true,
+        email: true,
+        role: true,
+        accessiblePages: true,
+        authorizedSchools: true,
+      },
+    });
+
+    if (!admin) {
+      return NextResponse.json(
+        { success: false, error: "Admin not found" },
+        { status: 401 }
+      );
+    }
+
+    return NextResponse.json({ success: true, data: admin });
   } catch (error: any) {
     return NextResponse.json(
       { success: false, error: error.message || "Failed to fetch session" },

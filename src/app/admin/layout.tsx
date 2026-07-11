@@ -17,6 +17,7 @@ import {
   Shield,
   Sparkles,
   School,
+  MessageSquare,
 } from "lucide-react";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -25,6 +26,8 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
   const [isSidebarCollapsed, setIsSidebarCollapsed] = useState(false);
   const [isMobileSidebarOpen, setIsMobileSidebarOpen] = useState(false);
   const [adminEmail, setAdminEmail] = useState("");
+  const [adminRole, setAdminRole] = useState("");
+  const [accessiblePages, setAccessiblePages] = useState<string[]>([]);
 
   useEffect(() => {
     if (pathname === "/admin/login") return;
@@ -33,8 +36,30 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
       try {
         const res = await fetch("/api/admin/auth/me");
         const json = await res.json();
-        if (json.success) {
-          setAdminEmail(json.email);
+        if (json.success && json.data) {
+          const user = json.data;
+          setAdminEmail(user.email);
+          setAdminRole(user.role);
+          setAccessiblePages(user.accessiblePages || []);
+
+          const isPrimarySuper = ["admin@achariya.org", "admin@achairya.org"].includes(user.email.toLowerCase());
+          const isSuperAdmin = isPrimarySuper || user.role === "SUPER_ADMIN";
+          const isCampusUser = user.role === "SCHOOL_CAMPUS_ADMIN" || user.role === "SCHOOL_CAMPUS_HEAD";
+          
+          if (pathname === "/admin/admins" && !isPrimarySuper) {
+            router.push("/admin");
+            return;
+          }
+
+          if (pathname !== "/admin" && pathname !== "/admin/admins") {
+            const isSchoolsPath = pathname.startsWith("/admin/schools");
+            const hasAccess = isSuperAdmin || 
+                              (isSchoolsPath && isCampusUser) ||
+                              (user.accessiblePages && user.accessiblePages.some((p: string) => pathname.startsWith(p)));
+            if (!hasAccess) {
+              router.push("/admin");
+            }
+          }
         } else {
           router.push("/admin/login");
         }
@@ -52,23 +77,34 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
 
   const handleLogout = async () => {
     try {
-      const res = await fetch("/api/admin/auth/logout", { method: "POST" });
-      if (res.ok) {
-        router.push("/admin/login");
-        router.refresh();
-      }
+      const res = await fetch("/api/admin/auth/me"); // simple logout fetch
+      await fetch("/api/admin/auth/logout", { method: "POST" });
+      router.push("/admin/login");
+      router.refresh();
     } catch (err) {
       console.error("Logout failed:", err);
     }
   };
 
-  const navItems = [
+  const allNavItems = [
     { label: "Dashboard", href: "/admin", icon: LayoutDashboard },
     { label: "Schools CRUD", href: "/admin/schools", icon: School },
     { label: "Blogs CRUD", href: "/admin/blogs", icon: FileText },
     { label: "Events CRUD", href: "/admin/events", icon: Calendar },
     { label: "Celebrations CRUD", href: "/admin/celebrations", icon: Sparkles },
+    { label: "Enquiries", href: "/admin/enquiries", icon: MessageSquare },
+    { label: "Manage Admins", href: "/admin/admins", icon: Shield },
   ];
+
+  const isPrimarySuper = ["admin@achariya.org", "admin@achairya.org"].includes(adminEmail.toLowerCase());
+  const isSuperAdmin = isPrimarySuper || adminRole === "SUPER_ADMIN";
+  const isCampusUser = adminRole === "SCHOOL_CAMPUS_ADMIN" || adminRole === "SCHOOL_CAMPUS_HEAD";
+  const navItems = allNavItems.filter((item) => {
+    if (item.href === "/admin") return true;
+    if (item.href === "/admin/admins") return isPrimarySuper;
+    if (item.href === "/admin/schools") return isSuperAdmin || isCampusUser || accessiblePages.includes(item.href);
+    return isSuperAdmin || accessiblePages.includes(item.href);
+  });
 
   const SidebarContent = () => (
     <div className="flex flex-col h-full bg-[#151515] border-r border-white/5 text-white">

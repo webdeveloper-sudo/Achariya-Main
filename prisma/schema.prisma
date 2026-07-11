@@ -14,6 +14,8 @@ model Admin {
   id                Int      @id @default(autoincrement())
   email             String   @unique
   password          String
+  role              String   @default("SUPER_ADMIN")
+  accessiblePages   String[] @default([])
   authorizedSchools String[] @default([])
 }
 
@@ -47,6 +49,7 @@ model School {
   mandatoryDisclosureDocumentDriveLink String?
   successStories                        Json?    @default("[]")
   parentTrust                           Json?    @default("[]")
+  faqs                                  Json?    @default("[]")
 }
 
 model Blog {
@@ -95,4 +98,19 @@ model Celebration {
   image       String
   iconName    String   @default("Sparkles")
   gallery     String[] @default([])
+}
+
+model Enquiry {
+  id           Int      @id @default(autoincrement())
+  studentName  String
+  parentName   String
+  phone        String
+  email        String?
+  grade        String
+  region       String
+  campus       String
+  message      String?
+  sourcePage   String   @default("home")
+  status       String   @default("Pending")
+  createdAt    DateTime @default(now())
 }

@@ -1,31 +1,86 @@
 import { NextResponse } from "next/server";
+import { cookies } from "next/headers";
 import { dbConnect, prisma } from "@/utils/db";
 import { syncLocalSchoolsData } from "@/utils/schools";
+import { slugify } from "@/utils/slugify";
+import { verifySessionToken } from "@/utils/session";
 
-async function findSchool(id: string) {
-  const numericId = parseInt(id, 10);
+async function findSchool(slug: string) {
+  // 1. Try to find by numeric ID
+  const numericId = parseInt(slug, 10);
   if (!isNaN(numericId)) {
-    return await prisma.school.findUnique({
+    const school = await prisma.school.findUnique({
       where: { id: numericId },
     });
+    if (school) return school;
   }
-  return null;
+
+  // 2. Try to find by schoolCode
+  const schoolByCode = await prisma.school.findUnique({
+    where: { schoolCode: slug },
+  }) || await prisma.school.findUnique({
+    where: { schoolCode: slug.toUpperCase() },
+  });
+  if (schoolByCode) return schoolByCode;
+
+  // 3. Try to find by slugified shortName
+  const schools = await prisma.school.findMany();
+  const schoolBySlug = schools.find((s) => slugify(s.shortName) === slug.toLowerCase());
+  return schoolBySlug || null;
 }
 
-// GET: Retrieve a single school's details for edit prep
+// Scoping check helper
+async function checkSchoolAccess(schoolCode: string) {
+  try {
+    const cookieStore = await cookies();
+    const token = cookieStore.get("admin_session")?.value;
+    if (!token) return false;
+    const payload = await verifySessionToken(token);
+    if (!payload) return false;
+
+    const admin = await prisma.admin.findUnique({
+      where: { email: payload.email },
+    });
+
+    if (!admin) return false;
+    
+    // Super admins (e.g. admin@achariya.org or SUPER_ADMIN role) have unlimited access
+    if (
+      admin.email === "admin@achariya.org" ||
+      admin.role === "SUPER_ADMIN" ||
+      admin.authorizedSchools.includes("*")
+    ) {
+      return true;
+    }
+
+    return admin.authorizedSchools.includes(schoolCode);
+  } catch (err) {
+    return false;
+  }
+}
+
+// GET: Retrieve a single school's details for edit prep by id or slug
 export async function GET(
   request: Request,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
     await dbConnect();
-    const { id } = await params;
-    const school = await findSchool(id);
+    const { slug } = await params;
+    const school = await findSchool(slug);
 
     if (!school) {
       return NextResponse.json(
         { success: false, error: "School not found" },
         { status: 404 }
+      );
+    }
+
+    // Access authorization check
+    if (!(await checkSchoolAccess(school.schoolCode))) {
+      return NextResponse.json(
+        { success: false, error: "Unauthorized access to this school campus." },
+        { status: 403 }
       );
     }
 
@@ -41,17 +96,25 @@ export async function GET(
 // PUT: Update an existing school profile
 export async function PUT(
   request: Request,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
     await dbConnect();
-    const { id } = await params;
-    const school = await findSchool(id);
+    const { slug } = await params;
+    const school = await findSchool(slug);
 
     if (!school) {
       return NextResponse.json(
         { success: false, error: "School not found" },
         { status: 404 }
+      );
+    }
+
+    // Access authorization check
+    if (!(await checkSchoolAccess(school.schoolCode))) {
+      return NextResponse.json(
+        { success: false, error: "Unauthorized access to this school campus." },
+        { status: 403 }
       );
     }
 
@@ -85,6 +148,7 @@ export async function PUT(
       mandatoryDisclosureDocumentDriveLink,
       successStories,
       parentTrust,
+      faqs,
     } = body;
 
     const updateData: any = {};
@@ -117,6 +181,7 @@ export async function PUT(
       updateData.mandatoryDisclosureDocumentDriveLink = mandatoryDisclosureDocumentDriveLink;
     if (successStories !== undefined) updateData.successStories = successStories;
     if (parentTrust !== undefined) updateData.parentTrust = parentTrust;
+    if (faqs !== undefined) updateData.faqs = faqs;
 
     const updatedSchool = await prisma.school.update({
       where: { id: school.id },
@@ -139,17 +204,25 @@ export async function PUT(
 // DELETE: Remove a school profile
 export async function DELETE(
   request: Request,
-  { params }: { params: Promise<{ id: string }> }
+  { params }: { params: Promise<{ slug: string }> }
 ) {
   try {
     await dbConnect();
-    const { id } = await params;
-    const school = await findSchool(id);
+    const { slug } = await params;
+    const school = await findSchool(slug);
 
     if (!school) {
       return NextResponse.json(
         { success: false, error: "School not found" },
         { status: 404 }
+      );
+    }
+
+    // Access authorization check
+    if (!(await checkSchoolAccess(school.schoolCode))) {
+      return NextResponse.json(
+        { success: false, error: "Unauthorized access to this school campus." },
+        { status: 403 }
       );
     }
 

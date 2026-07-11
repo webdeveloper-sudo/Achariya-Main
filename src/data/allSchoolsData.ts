@@ -9,13 +9,13 @@ export const allSchoolsData = [
     "affiliationNumber": null,
     "establishedYear": null,
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Adyar",
+    "campusType": "FEEDER",
+    "city": "Chennai",
     "district": "Chennai",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "No. 32/33, 1st Avenue",
-      "line2": "Adyar",
+      "line1": "No.32, 1st Avenue, Shastri Nagar, Adyar, Chennai - 20",
+      "line2": "",
       "pincode": "600020",
       "landmark": ""
     },
@@ -32,24 +32,28 @@ export const allSchoolsData = [
     },
     "emails": {
       "general": "absmadyar.ch@achariya.org",
-      "principal": "",
+      "principal": "absmadyar.ch@achariya.org",
       "admissions": "absmadyar.ch@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
-      "image": "",
-      "mobile": ""
+      "name": "S ESTHER BHAGYAM",
+      "email": "absmadyar.ch@achariya.org",
+      "image": "https://res.cloudinary.com/dn743e2bt/image/upload/v1783747447/achariya-main/tmk6sejjczjxja5ihrd4.webp",
+      "mobile": "+91 94882 06009",
+      "message": "",
+      "qualification": ""
     },
     "website": "https://www.achariyachennai.com/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
+      "youtube": "https://www.youtube.com/channel/UCK3RwrisSgsc15XFW-h0tPA",
       "facebook": "https://www.facebook.com/AchariyaABSMCBSEChennai/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": ""
+      "instagram": "https://www.instagram.com/achariya.adyar/#"
     },
-    "carouselImages": [],
+    "carouselImages": [
+      "https://res.cloudinary.com/dn743e2bt/image/upload/v1783747775/achariya-main/lb2pxghwvhkedctkmtfj.webp"
+    ],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
@@ -63,15 +67,29 @@ export const allSchoolsData = [
     ],
     "uptoGrade": "Mont 2",
     "mandatoryDisclosureDocumentDriveLink": null,
-    "successStories": [],
-    "parentTrust": []
+    "successStories": [
+      {
+        "name": "",
+        "image": "",
+        "venue": "",
+        "accolade": ""
+      }
+    ],
+    "parentTrust": [
+      {
+        "name": "",
+        "role": "",
+        "text": "",
+        "image": ""
+      }
+    ]
   },
   {
     "id": 2,
     "schoolCode": "ABSM-ALAPAKKAM",
     "schoolName": "ACHARIYA BALA SIKSHA MANDIR",
     "shortName": "ABSM Alapakkam",
-    "board": "CBSE",
+    "board": "ICSE",
     "boardAffiliation": null,
     "affiliationNumber": null,
     "establishedYear": null,
@@ -224,14 +242,14 @@ export const allSchoolsData = [
     "affiliationNumber": null,
     "establishedYear": null,
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "K.K. Nagar",
-    "district": "Chennai",
+    "campusType": "FEEDER",
+    "city": "Chennai",
+    "district": "Thiruvallur",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "No. 556, 14th Street, 4th Sector",
-      "line2": "K.K. Nagar",
-      "pincode": "600078",
+      "line1": "554,14th Street, 4th sector,Rajamannar Colony, K.K.Nagar",
+      "line2": "",
+      "pincode": "600072",
       "landmark": ""
     },
     "gpsLocation": {
@@ -247,33 +265,32 @@ export const allSchoolsData = [
     },
     "emails": {
       "general": "absmkknagar.ch@achariya.org",
-      "principal": "",
+      "principal": "absmkknagar.ch@achariya.org",
       "admissions": "absmkknagar.ch@achariya.org"
     },
     "principal": {
       "name": "",
-      "email": "",
+      "email": "absmkknagar.ch@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 94865 46009"
     },
     "website": "https://www.achariyachennai.com/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
+      "youtube": "https://youtube.com/@absmkk?si=yf76PiLhpDZrenSF",
       "facebook": "https://www.facebook.com/AchariyaABSMCBSEChennai/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": ""
+      "instagram": "https://www.instagram.com/achariya_kknagar?igsh=MzV3MXVvdnV0cjQ4"
     },
     "carouselImages": [],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
-      "PRIMARY",
-      "UPPER PRIMARY"
+      "MONTESSORI",
+      "PRIMARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
+      "Mont 2",
       "I",
       "II",
       "III",
@@ -295,13 +312,13 @@ export const allSchoolsData = [
     "affiliationNumber": null,
     "establishedYear": null,
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Maduravoyal",
-    "district": "Chennai",
+    "campusType": "FEEDER",
+    "city": "CHENNAI",
+    "district": "CHENNAI",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "No. 119, 6th Cross Street",
-      "line2": "Pallavan Nagar, Maduravoyal",
+      "line1": "No.119, 6th Cross Street, Pallavan Nagar, Maduravoyal, Chennai - 600095",
+      "line2": "",
       "pincode": "600095",
       "landmark": ""
     },
@@ -318,19 +335,19 @@ export const allSchoolsData = [
     },
     "emails": {
       "general": "absmmaduravoyal.ch@achariya.org",
-      "principal": "",
+      "principal": "absmmaduravoyal.ch@achariya.org",
       "admissions": "absmmaduravoyal.ch@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "S.GAYATHRI",
+      "email": "absmmaduravoyal.ch@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 94422 55346"
     },
-    "website": "https://www.achariyachennai.com/",
+    "website": "https://Achariya World Class Education",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
+      "youtube": "http://www.youtube.com/@Achariya.Maduravoyal",
       "facebook": "https://www.facebook.com/AchariyaABSMCBSEChennai/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
       "instagram": ""
@@ -362,13 +379,13 @@ export const allSchoolsData = [
     "affiliationNumber": null,
     "establishedYear": null,
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Nolambur",
-    "district": "Chennai",
+    "campusType": "FEEDER",
+    "city": "CHENNAI",
+    "district": "CHENNAI",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "No. 57, 3rd Avenue",
-      "line2": "Sakthi Nagar, Nolambur",
+      "line1": "NO.57, 3rd Avenue, Sakthi Nagar, Nolambur, Chennai - 600095",
+      "line2": "",
       "pincode": "600095",
       "landmark": ""
     },
@@ -385,14 +402,14 @@ export const allSchoolsData = [
     },
     "emails": {
       "general": "absmnolambur.ch@achariya.org",
-      "principal": "",
+      "principal": "absmnolambur.ch@achariya.org",
       "admissions": "absmnolambur.ch@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "VIJAYALAKSHMI NATRAJAN",
+      "email": "absmnolambur.ch@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 93459 17296"
     },
     "website": "https://www.achariyachennai.com/",
     "socialMedia": {
@@ -400,18 +417,20 @@ export const allSchoolsData = [
       "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
       "facebook": "https://www.facebook.com/AchariyaABSMCBSEChennai/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": ""
+      "instagram": "https://www.instagram.com/achariya_nolambur?igsh=Z3Via25hNnJ5ajBx"
     },
     "carouselImages": [],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
-      "PRIMARY",
-      "UPPER PRIMARY"
+      "PRE-MONTESSORI",
+      "MONTESSORI",
+      "PRIMARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
+      "Pre-Mont",
+      "Mont 1",
+      "Mont 2",
       "I",
       "II",
       "III",
@@ -433,13 +452,13 @@ export const allSchoolsData = [
     "affiliationNumber": null,
     "establishedYear": null,
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Padmanabanagar",
-    "district": "Chennai",
+    "campusType": "FEEDER",
+    "city": "CHENNAI",
+    "district": "THIRUVALLUR",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "No. 5, 5th Street",
-      "line2": "Padmanabanagar, Adyar",
+      "line1": "No:4,5th street,padmanabanagar,Adyar",
+      "line2": "",
       "pincode": "600020",
       "landmark": ""
     },
@@ -456,33 +475,30 @@ export const allSchoolsData = [
     },
     "emails": {
       "general": "absmpadmanabanagar.ch@achariya.org",
-      "principal": "",
+      "principal": "absmpadmanabanagar.ch@achariya.org",
       "admissions": "absmpadmanabanagar.ch@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "SUDHA A",
+      "email": "absmpadmanabanagar.ch@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 94876 26009"
     },
     "website": "https://www.achariyachennai.com/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
+      "youtube": "https://youtube.com/@achariyapadmanabhannagar?si=0Qi0myBEicMjdwm6",
       "facebook": "https://www.facebook.com/AchariyaABSMCBSEChennai/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": ""
+      "instagram": "https://www.instagram.com/achariyapadmanabanagar?igsh=anRhZGxjeW5hM280"
     },
     "carouselImages": [],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
-      "PRIMARY",
-      "UPPER PRIMARY"
+      "PRIMARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
       "I",
       "II",
       "III",
@@ -504,13 +520,13 @@ export const allSchoolsData = [
     "affiliationNumber": null,
     "establishedYear": null,
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "R.K. Nagar",
-    "district": "Chennai",
+    "campusType": "FEEDER",
+    "city": "CHENNAI",
+    "district": "THIRUVALLUR",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "No. 29, Chintamani Vinayagar Koil Street",
-      "line2": "R.K. Nagar, Alwarthirunagar, Valasaravakkam",
+      "line1": "No 29, Chinthamani Vinayagar Koil street, Alwarhtirunagar, Chennai-600087",
+      "line2": "",
       "pincode": "600087",
       "landmark": ""
     },
@@ -527,14 +543,14 @@ export const allSchoolsData = [
     },
     "emails": {
       "general": "absmrknagar.ch@achariya.org",
-      "principal": "",
+      "principal": "absmrknagar.ch@achariya.org",
       "admissions": "absmrknagar.ch@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "ATHIELAKSHMI B",
+      "email": "absmrknagar.ch@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 94876 76009"
     },
     "website": "https://www.achariyachennai.com/",
     "socialMedia": {
@@ -548,11 +564,14 @@ export const allSchoolsData = [
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
+      "PRE-MONTESSORI",
+      "MONTESSORI",
       "PRIMARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
+      "Pre-Mont",
+      "Mont 1",
+      "Mont 2",
       "I"
     ],
     "uptoGrade": "I",
@@ -570,13 +589,13 @@ export const allSchoolsData = [
     "affiliationNumber": null,
     "establishedYear": null,
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Saligramam",
-    "district": "Chennai",
+    "campusType": "FEEDER",
+    "city": "CHENNAI",
+    "district": "THIRUVALLUR",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "No. 2, 4th Street, Kamaraj Nagar",
-      "line2": "Satya Garden, Saligramam",
+      "line1": "NO 2, 4TH STREET, KAMARAJ NAGAR, SATHYA GARDEN, SALIGRAMAM",
+      "line2": "",
       "pincode": "600093",
       "landmark": ""
     },
@@ -593,32 +612,35 @@ export const allSchoolsData = [
     },
     "emails": {
       "general": "absmsaligramam.ch@achariya.org",
-      "principal": "",
+      "principal": "absmsaligramam.ch@achariya.org",
       "admissions": "absmsaligramam.ch@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "HEMA AMBUJAM",
+      "email": "absmsaligramam.ch@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 93602 93687"
     },
     "website": "https://www.achariyachennai.com/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
+      "youtube": "https://youtube.com/@achariyasaligramam?si=5JP2MKCU4dzXRNv1",
       "facebook": "https://www.facebook.com/AchariyaABSMCBSEChennai/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": ""
+      "instagram": "https://www.instagram.com/achariya_saligramam?igsh=MWd4dHR4Z3M4dHV6eg=="
     },
     "carouselImages": [],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
+      "PRE-MONTESSORI",
+      "MONTESSORI",
       "PRIMARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
+      "Pre-Mont",
+      "Mont 1",
+      "Mont 2",
       "I"
     ],
     "uptoGrade": "I",
@@ -634,15 +656,15 @@ export const allSchoolsData = [
     "board": "CBSE",
     "boardAffiliation": null,
     "affiliationNumber": null,
-    "establishedYear": null,
+    "establishedYear": "2015",
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Thirunagar",
-    "district": "Chennai",
+    "campusType": "FEEDER",
+    "city": "CHENNAI",
+    "district": "THIRUVALLUR",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "No. 12/22, Thirunagar Main Road",
-      "line2": "Valasaravakkam",
+      "line1": "No.12/22, Thiru Nagar Main Road, Valasaravakkam, Chennai.",
+      "line2": "",
       "pincode": "600087",
       "landmark": ""
     },
@@ -659,19 +681,19 @@ export const allSchoolsData = [
     },
     "emails": {
       "general": "absmthirunagar.ch@achariya.org",
-      "principal": "",
+      "principal": "absmthirunagar.ch@achariya.org",
       "admissions": "absmthirunagar.ch@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "RAMANI G",
+      "email": "absmthirunagar.ch@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 94454 45649"
     },
     "website": "https://www.achariyachennai.com/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
+      "youtube": "https://youtube.com/@achariyathirunagar-tp8jw?si=sJhc1PY9hgMQ9MLg",
       "facebook": "https://www.facebook.com/AchariyaABSMCBSEChennai/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
       "instagram": ""
@@ -680,11 +702,14 @@ export const allSchoolsData = [
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
+      "PRE-MONTESSORI",
+      "MONTESSORI",
       "PRIMARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
+      "Pre-Mont",
+      "Mont 1",
+      "Mont 2",
       "I"
     ],
     "uptoGrade": "I",
@@ -700,15 +725,15 @@ export const allSchoolsData = [
     "board": "CBSE",
     "boardAffiliation": null,
     "affiliationNumber": null,
-    "establishedYear": null,
+    "establishedYear": "2013",
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Virugambakkam",
-    "district": "Chennai",
+    "campusType": "FEEDER",
+    "city": "CHENNAI",
+    "district": "THIRUVALLUR",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "No. 22, Kamaraj Street",
-      "line2": "Gandhinagar, Dasarathapuram, Saligramam",
+      "line1": "N0 22, Gandhi Nagar, Kamaraj street, Dasarathapuram, Saligramam, Chennai -93",
+      "line2": "",
       "pincode": "600093",
       "landmark": ""
     },
@@ -724,33 +749,36 @@ export const allSchoolsData = [
       "emergencyNumber": ""
     },
     "emails": {
-      "general": "absmvirugambakkam.ch@achariya.org",
-      "principal": "",
-      "admissions": "absmvirugambakkam.ch@achariya.org"
+      "general": "absmvirugambakam.ch@achariya.org",
+      "principal": "absmvirugambakam.ch@achariya.org",
+      "admissions": "absmvirugambakam.ch@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "KAVITHA G",
+      "email": "absmvirugambakam.ch@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 94875 26009"
     },
     "website": "https://www.achariyachennai.com/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
+      "youtube": "https://youtube.com/@achariyadasarathapuram?si=lHt7IZaN7i872ubc",
       "facebook": "https://www.facebook.com/AchariyaABSMCBSEChennai/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": ""
+      "instagram": "https://www.instagram.com/achariya_dasarathapuram?igsh=MWU5eXp0NzBnZW5iZw=="
     },
     "carouselImages": [],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
+      "PRE-MONTESSORI",
+      "MONTESSORI",
       "PRIMARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
+      "Pre-Mont",
+      "Mont 1",
+      "Mont 2",
       "I"
     ],
     "uptoGrade": "I",
@@ -766,16 +794,16 @@ export const allSchoolsData = [
     "board": "CBSE",
     "boardAffiliation": null,
     "affiliationNumber": null,
-    "establishedYear": "2012",
+    "establishedYear": "2023",
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Valasaravakkam",
-    "district": "Chennai",
+    "campusType": "FEEDER",
+    "city": "CHENNAI",
+    "district": "Thiruvallur",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "No. 156, Ramanujam Salai",
-      "line2": "Karumari Amman Nagar, Valasaravakkam",
-      "pincode": "600087",
+      "line1": "No.156, RAMANUJAN SALAI, KARUMARI AMMAN NAGAR, VALASARAVAKKAM CHENNAI 87",
+      "line2": "",
+      "pincode": "600 087",
       "landmark": "Near Grace Super Market, Thandavamoorthy Nagar"
     },
     "gpsLocation": {
@@ -791,33 +819,30 @@ export const allSchoolsData = [
     },
     "emails": {
       "general": "absmvalasaravakkam.ch@achariya.org",
-      "principal": "",
+      "principal": "absmvalasaravakkam.ch@achariya.org",
       "admissions": "absmvalasaravakkam.ch@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "SHOBANA. P",
+      "email": "absmvalasaravakkam.ch@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 94869 76009"
     },
     "website": "https://www.achariyachennai.com/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
+      "youtube": "https://youtube.com/@absmvalasaravakkam?si=AP8QXRdYslSpsE8B",
       "facebook": "https://www.facebook.com/AchariyaABSMCBSEChennai/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": ""
+      "instagram": "https://www.instagram.com/achariya.valasaravakkam?igsh=ODFud3Q1a3ZsMm5t"
     },
     "carouselImages": [],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
-      "PRIMARY",
-      "UPPER PRIMARY"
+      "PRIMARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
       "I",
       "II",
       "III",
@@ -836,16 +861,16 @@ export const allSchoolsData = [
     "shortName": "ABSM Kalapet",
     "board": "CBSE",
     "boardAffiliation": null,
-    "affiliationNumber": null,
-    "establishedYear": null,
+    "affiliationNumber": "22264/DSE/EE/P-10/NS-09/2024-25/71",
+    "establishedYear": "2019",
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Kalapet",
-    "district": "Puducherry",
+    "campusType": "FEEDERCENTER",
+    "city": "PUDUCHERRY",
+    "district": "PUDUCHERRY",
     "state": "Puducherry",
     "address": {
-      "line1": "Mettu Street",
-      "line2": "Chinna Kalapet, Opposite Sacred Heart Convent Church",
+      "line1": "NO:81,METTU STREET,CHINNAKALAPET,PUDUCHERRY-605014.",
+      "line2": "",
       "pincode": "605014",
       "landmark": "Opposite Sacred Heart Convent Church"
     },
@@ -862,35 +887,33 @@ export const allSchoolsData = [
     },
     "emails": {
       "general": "absmkp@achariya.org",
-      "principal": "",
+      "principal": "absmkp@achariya.org",
       "admissions": "absmkp@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "KEERTHI.C",
+      "email": "absmkp@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 93444 97460"
     },
     "website": "https://absm.edu.in/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
-      "facebook": "https://www.facebook.com/profile.php?id=61551478041293",
+      "youtube": "http://www.youtube.com/@achariya.kalapet",
+      "facebook": "https://www.facebook.com/share/14kkQJQN5Um/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": "https://www.instagram.com/absm_kp/"
+      "instagram": "https://www.instagram.com/achariya_kalapet?igsh=MXM1NDhnb2dxbWF6aw=="
     },
     "carouselImages": [],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
-      "PRIMARY"
+      "PRE-MONTESSORI"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
-      "I"
+      "Pre-Mont"
     ],
-    "uptoGrade": "I",
+    "uptoGrade": "Pre-Mont",
     "mandatoryDisclosureDocumentDriveLink": null,
     "successStories": [],
     "parentTrust": []
@@ -900,18 +923,18 @@ export const allSchoolsData = [
     "schoolCode": "ABSM-THENGAITHITTU-PP",
     "schoolName": "ACHARIYA BALA SIKSHA MANDIR",
     "shortName": "ABSM Thengathittu PP",
-    "board": "CBSE",
+    "board": "MONTESSORI",
     "boardAffiliation": null,
     "affiliationNumber": null,
-    "establishedYear": null,
+    "establishedYear": "2002",
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Thengaithittu",
+    "campusType": "MAIN CAMPUS",
+    "city": "Puducherry",
     "district": "Puducherry",
     "state": "Puducherry",
     "address": {
-      "line1": "Fishing Harbour Road",
-      "line2": "Thengaithittu",
+      "line1": "Fishing Harbor Rd, Thengaithittu, Puducherry, 605004",
+      "line2": "",
       "pincode": "605004",
       "landmark": ""
     },
@@ -921,28 +944,28 @@ export const allSchoolsData = [
       "googleMapsUrl": ""
     },
     "contacts": {
-      "officeNumber": "+91 90257 90258",
-      "whatsappNumber": "+91 90257 90258",
-      "admissionNumber": "+91 90257 90258",
+      "officeNumber": "+91 89259 73132",
+      "whatsappNumber": "+91 89259 73132",
+      "admissionNumber": "+91 89259 73132",
       "emergencyNumber": ""
     },
     "emails": {
-      "general": "absmtt@achariya.org",
-      "principal": "absmtt.office@achariya.org",
-      "admissions": "absmtt@achariya.org"
+      "general": "absmpphead@achariya.org",
+      "principal": "absmpphead@achariya.org",
+      "admissions": "absmpphead@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "absmtt.office@achariya.org",
+      "name": "PRIYADARSHINI",
+      "email": "absmpphead@achariya.org",
       "image": "",
-      "mobile": "+91 94422 66597"
+      "mobile": "+91 89259 73132"
     },
-    "website": "https://absm.edu.in/",
+    "website": "https://www.achariya.in/",
     "socialMedia": {
       "twitter": "https://twitter.com/achariyaschools",
       "youtube": "https://www.youtube.com/@ACHARIYAThengaithittu-vl8mm",
       "facebook": "https://www.facebook.com/AchariyaABSMCBSEPondicherry/",
-      "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
+      "linkedin": "Profile pic",
       "instagram": "https://www.instagram.com/achariya.thengaithittu/"
     },
     "carouselImages": [],
@@ -958,7 +981,7 @@ export const allSchoolsData = [
       "Mont 2"
     ],
     "uptoGrade": "Mont 2",
-    "mandatoryDisclosureDocumentDriveLink": null,
+    "mandatoryDisclosureDocumentDriveLink": "google drive links",
     "successStories": [],
     "parentTrust": []
   },
@@ -969,16 +992,16 @@ export const allSchoolsData = [
     "shortName": "ABSM Thengathittu",
     "board": "CBSE",
     "boardAffiliation": null,
-    "affiliationNumber": null,
-    "establishedYear": null,
+    "affiliationNumber": "2930005",
+    "establishedYear": "2002",
     "type": "MAIN_CAMPUS",
-    "campusType": "Urban",
-    "city": "Thengaithittu",
-    "district": "Puducherry",
+    "campusType": "MAIN CAMPUS",
+    "city": "PONDICHERRY",
+    "district": "PONDICHERRY",
     "state": "Puducherry",
     "address": {
-      "line1": "Fishing Harbour Road",
-      "line2": "Thengaithittu",
+      "line1": "Fishing Harbor Rd, Thengaithittu, Puducherry, 605004",
+      "line2": "",
       "pincode": "605004",
       "landmark": ""
     },
@@ -988,29 +1011,29 @@ export const allSchoolsData = [
       "googleMapsUrl": ""
     },
     "contacts": {
-      "officeNumber": "+91 90257 90258",
-      "whatsappNumber": "+91 90257 90258",
+      "officeNumber": "+91 83001 76009",
+      "whatsappNumber": "+91 83001 76009",
       "admissionNumber": "+91 90257 90258",
       "emergencyNumber": ""
     },
     "emails": {
-      "general": "absmtt@achariya.org",
-      "principal": "absmtt.office@achariya.org",
-      "admissions": "absmtt@achariya.org"
+      "general": "absmtt.office@achariya.org",
+      "principal": "absmtt@achariya.org",
+      "admissions": "absmtt.office@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "absmtt.office@achariya.org",
+      "name": "R.KAVITHA",
+      "email": "absmtt@achariya.org",
       "image": "",
       "mobile": "+91 94422 66597"
     },
     "website": "https://absm.edu.in/",
     "socialMedia": {
       "twitter": "https://twitter.com/achariyaschools",
-      "youtube": "https://www.youtube.com/@ACHARIYAThengaithittu-vl8mm",
-      "facebook": "https://www.facebook.com/AchariyaABSMCBSEPondicherry/",
+      "youtube": "https://www.youtube.com/@achariya.thengaithittu",
+      "facebook": "https://www.facebook.com/AchariyaABSMCBSEPuducherr",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": "https://www.instagram.com/achariya.thengaithittu/"
+      "instagram": "https://www.instagram.com/achariya_absm.puducherry/?hl=en"
     },
     "carouselImages": [],
     "studentImages": [],
@@ -1022,9 +1045,6 @@ export const allSchoolsData = [
       "HIGHER SECONDARY"
     ],
     "classesOffered": [
-      "Pre-Mont",
-      "LKG",
-      "UKG",
       "I",
       "II",
       "III",
@@ -1051,15 +1071,15 @@ export const allSchoolsData = [
     "board": "CBSE",
     "boardAffiliation": null,
     "affiliationNumber": null,
-    "establishedYear": null,
+    "establishedYear": "2014",
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Gorimedu",
-    "district": "Puducherry",
+    "campusType": "FEEDER",
+    "city": "PUDUCHERRY",
+    "district": "PUDUCHERRY",
     "state": "Puducherry",
     "address": {
-      "line1": "No. 39, Poothurai Road",
-      "line2": "Priyadharshini Nagar, Gorimedu",
+      "line1": "NO:39,PRIYADARSHINI NAGAR,GORIMEDU,PUDUCHERRY",
+      "line2": "",
       "pincode": "605006",
       "landmark": "Sivaji Nagar"
     },
@@ -1076,32 +1096,35 @@ export const allSchoolsData = [
     },
     "emails": {
       "general": "absmgm@achariya.org",
-      "principal": "",
+      "principal": "absmgm@achariya.org",
       "admissions": "absmgm@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "GERALDINE",
+      "email": "absmgm@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 94422 44189"
     },
     "website": "https://absm.edu.in/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
+      "youtube": "https://youtube.com/@achariya.gorimedu?si=PWtDFyw0lH_iOnQs",
       "facebook": "https://www.facebook.com/profile.php?id=61551316918034",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": "https://www.instagram.com/absm_gm/"
+      "instagram": "https://www.instagram.com/achariya_gorimedu?igsh=MXRheWgwZ25vOXFsZw=="
     },
     "carouselImages": [],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
+      "PRE-MONTESSORI",
+      "MONTESSORI",
       "PRIMARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
+      "Pre-Mont",
+      "Mont 1",
+      "Mont 2",
       "I"
     ],
     "uptoGrade": "I",
@@ -1117,15 +1140,15 @@ export const allSchoolsData = [
     "board": "CBSE",
     "boardAffiliation": null,
     "affiliationNumber": null,
-    "establishedYear": null,
+    "establishedYear": "2003",
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Lawspet",
-    "district": "Puducherry",
+    "campusType": "FEEDER",
+    "city": "PUDUCHERRY",
+    "district": "PUDUCHERRY",
     "state": "Puducherry",
     "address": {
-      "line1": "Plot No. 126/2, 4th Cross, Mahaveer Nagar",
-      "line2": "Lawspet",
+      "line1": "Plot No.1,2,3, R.S No.126/2 , Mahaveer Nagar, Lawspet",
+      "line2": "",
       "pincode": "605008",
       "landmark": ""
     },
@@ -1142,32 +1165,35 @@ export const allSchoolsData = [
     },
     "emails": {
       "general": "absmlp@achariya.org",
-      "principal": "",
+      "principal": "absmlp@achariya.org",
       "admissions": "absmlp@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "Shanmugavalli . M",
+      "email": "absmlp@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 94895 14685"
     },
     "website": "https://absm.edu.in/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
-      "facebook": "https://www.facebook.com/profile.php?id=61551406856090",
+      "youtube": "https://youtube.com/@achariya.lawspet?si=X8-p6512c8L77Vmc",
+      "facebook": "https://www.facebook.com/share/1BFvQqmGWk/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": "https://www.instagram.com/absm_lp/"
+      "instagram": "https://www.instagram.com/achariya.lawspet?igsh=MXFmcDJzZ2cya3lweg=="
     },
     "carouselImages": [],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
+      "PRE-MONTESSORI",
+      "MONTESSORI",
       "PRIMARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
+      "Pre-Mont",
+      "Mont 1",
+      "Mont 2",
       "I"
     ],
     "uptoGrade": "I",
@@ -1185,13 +1211,13 @@ export const allSchoolsData = [
     "affiliationNumber": null,
     "establishedYear": null,
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Muthialpet",
-    "district": "Puducherry",
+    "campusType": "FEEDER",
+    "city": "PuDUCHERRY",
+    "district": "PUDUCHERRY",
     "state": "Puducherry",
     "address": {
-      "line1": "No. 36, Solai Nagar Street",
-      "line2": "Muthialpet",
+      "line1": "No.10, Sekkezhar Street, Vishwanathan Nagar, Muthialpet",
+      "line2": "",
       "pincode": "605003",
       "landmark": ""
     },
@@ -1201,21 +1227,21 @@ export const allSchoolsData = [
       "googleMapsUrl": ""
     },
     "contacts": {
-      "officeNumber": "+91 83006 49414",
-      "whatsappNumber": "+91 83006 49414",
-      "admissionNumber": "+91 83006 49414",
+      "officeNumber": "+91 95001 17358",
+      "whatsappNumber": "+91 95001 17358",
+      "admissionNumber": "+91 95001 17358",
       "emergencyNumber": ""
     },
     "emails": {
-      "general": "absm.mlp@achariya.org",
-      "principal": "",
-      "admissions": "absm.mlp@achariya.org"
+      "general": "absm.muthialpet@achariya.org",
+      "principal": "absm.muthialpet@achariya.org",
+      "admissions": "absm.muthialpet@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "Aswini.M",
+      "email": "absm.muthialpet@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 95001 17358"
     },
     "website": "https://absm.edu.in/",
     "socialMedia": {
@@ -1229,17 +1255,17 @@ export const allSchoolsData = [
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
-      "PRIMARY",
-      "UPPER PRIMARY"
+      "PRE-MONTESSORI",
+      "MONTESSORI",
+      "PRIMARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
-      "I",
-      "II",
-      "III"
+      "Pre-Mont",
+      "Mont 1",
+      "Mont 2",
+      "I"
     ],
-    "uptoGrade": "III",
+    "uptoGrade": "I",
     "mandatoryDisclosureDocumentDriveLink": null,
     "successStories": [],
     "parentTrust": []
@@ -1252,15 +1278,15 @@ export const allSchoolsData = [
     "board": "CBSE",
     "boardAffiliation": null,
     "affiliationNumber": null,
-    "establishedYear": null,
+    "establishedYear": "2022",
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Venkata Nagar",
-    "district": "Puducherry",
+    "campusType": "FEEDER",
+    "city": "Fishing Harbor Rd, Thengaithittu, Puducherry, 605004",
+    "district": "PONDICHERRY",
     "state": "Puducherry",
     "address": {
-      "line1": "No. 16, Vallalar Salai, 45 Feet Road",
-      "line2": "Venkata Nagar",
+      "line1": "NO. 16, 45 VALLALAR SALAI, 45 FEET ROAD, VENKATA NAGAR, PONDICHERRY 605011",
+      "line2": "",
       "pincode": "605011",
       "landmark": ""
     },
@@ -1277,14 +1303,14 @@ export const allSchoolsData = [
     },
     "emails": {
       "general": "absmvn@achariya.org",
-      "principal": "",
+      "principal": "absmvn@achariya.org",
       "admissions": "absmvn@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "RAJALAKSMI. K",
+      "email": "absmvn@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 90252 24889"
     },
     "website": "https://absm.edu.in/",
     "socialMedia": {
@@ -1319,15 +1345,15 @@ export const allSchoolsData = [
     "board": "CBSE",
     "boardAffiliation": null,
     "affiliationNumber": null,
-    "establishedYear": null,
+    "establishedYear": "2015",
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Moolakulam",
+    "campusType": "FEEDER",
+    "city": "Puducherry",
     "district": "Puducherry",
     "state": "Puducherry",
     "address": {
-      "line1": "No. 103/1, Adhikesavan Nagar",
-      "line2": "Oulgaret Commune, Moolakulam",
+      "line1": "103/1, Adhikesavan Nagar, Oulgaret Commune, Moolakulam",
+      "line2": "",
       "pincode": "605010",
       "landmark": ""
     },
@@ -1337,50 +1363,40 @@ export const allSchoolsData = [
       "googleMapsUrl": ""
     },
     "contacts": {
-      "officeNumber": "+91 94872 56009",
-      "whatsappNumber": "+91 94872 56009",
+      "officeNumber": "+91 77081 10191",
+      "whatsappNumber": "+91 77081 10191",
       "admissionNumber": "+91 94872 56009",
       "emergencyNumber": ""
     },
     "emails": {
-      "general": "asm.mkm@achariya.org",
-      "principal": "",
-      "admissions": "asm.mkm@achariya.org"
+      "general": "asm.mkmoffice@gmail.com",
+      "principal": "asm.mkm@achariya.org",
+      "admissions": "asm.mkmoffice@gmail.com"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "Gnana Abirami.S",
+      "email": "asm.mkm@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 94872 56009"
     },
     "website": "https://asm.edu.in/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
+      "youtube": "https://youtube.com/@achariya.moolakulam?si=aK4lZ-e3wpUloRI8",
       "facebook": "https://www.facebook.com/profile.php?id=61550970281067",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": "https://www.instagram.com/asm_mkm/"
+      "instagram": "https://www.instagram.com/achariya_moolakulam?igsh=cDk2emN1ZmVpYjN3&utm_source=ig_contact_invite"
     },
     "carouselImages": [],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
-      "PRIMARY",
-      "UPPER PRIMARY"
+      "PRE-MONTESSORI"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
-      "I",
-      "II",
-      "III",
-      "IV",
-      "V",
-      "VI",
-      "VII",
-      "VIII"
+      "Pre-Mont"
     ],
-    "uptoGrade": "VIII",
+    "uptoGrade": "Pre-Mont",
     "mandatoryDisclosureDocumentDriveLink": null,
     "successStories": [],
     "parentTrust": []
@@ -1462,16 +1478,16 @@ export const allSchoolsData = [
     "shortName": "ASM Thavalakuppam",
     "board": "CBSE",
     "boardAffiliation": null,
-    "affiliationNumber": null,
-    "establishedYear": null,
+    "affiliationNumber": "22264/DSE/EE/P-10/UF-07/2025-26",
+    "establishedYear": "2015",
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Thavalakuppam",
-    "district": "Puducherry",
+    "campusType": "Feeder Center",
+    "city": "PUDUCHERRY",
+    "district": "PUDUCHERRY",
     "state": "Puducherry",
     "address": {
-      "line1": "No. 84/2, Achariyapuram Commune",
-      "line2": "Nallavadu Road, Thavalakuppam",
+      "line1": "84/2,NALLAVADU ROAD ,THAVALAKUPPAM,PONDICHERRY",
+      "line2": "",
       "pincode": "605007",
       "landmark": ""
     },
@@ -1481,40 +1497,43 @@ export const allSchoolsData = [
       "googleMapsUrl": ""
     },
     "contacts": {
-      "officeNumber": "+91 94422 77297",
+      "officeNumber": "+91 94454 45641",
       "whatsappNumber": "+91 94454 45641",
-      "admissionNumber": "+91 94422 77297",
+      "admissionNumber": "+91 94454 45641",
       "emergencyNumber": ""
     },
     "emails": {
-      "general": "ep.tvk@achariya.org",
-      "principal": "",
-      "admissions": "ep.tvk@achariya.org"
+      "general": "asm.tvmoffice@achariya.org",
+      "principal": "asm.tvm@achariya.org",
+      "admissions": "asm.tvmoffice@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "S.KARTHIKA",
+      "email": "asm.tvm@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 94454 45641"
     },
     "website": "https://asm.edu.in/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
-      "facebook": "https://www.facebook.com/people/Achariya-Thavalakuppam/61550824426900/",
+      "youtube": "https://youtube.com/@achariya.thavalakuppam?si=bCb3UWOQCG30LRT0",
+      "facebook": "https://www.facebook.com/share/192s4d5hdb/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": "https://www.instagram.com/asmtkm1/"
+      "instagram": "https://www.instagram.com/achariya_asm.thavalakuppam?utm_source=qr&igsh=MXhnbHN6ZHJuenNhZw=="
     },
     "carouselImages": [],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
+      "PRE-MONTESSORI",
+      "MONTESSORI",
       "PRIMARY",
       "UPPER PRIMARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
+      "Pre-Mont",
+      "Mont 1",
+      "Mont 2",
       "I",
       "II",
       "III",
@@ -1537,16 +1556,16 @@ export const allSchoolsData = [
     "board": "CBSE",
     "boardAffiliation": null,
     "affiliationNumber": null,
-    "establishedYear": null,
+    "establishedYear": "2002",
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Villianur",
-    "district": "Puducherry",
+    "campusType": "MAIN CAMPUS",
+    "city": "VILLIANUR",
+    "district": "PUDUCHERRY",
     "state": "Puducherry",
     "address": {
-      "line1": "Bahour Road, Villianur",
-      "line2": "Uruvaiyar",
-      "pincode": "605010",
+      "line1": "No 14,Bahour Main Rd Villianur, Uruvaiyar, Puducherry 605110",
+      "line2": "",
+      "pincode": "605110",
       "landmark": ""
     },
     "gpsLocation": {
@@ -1557,27 +1576,27 @@ export const allSchoolsData = [
     "contacts": {
       "officeNumber": "+91 99944 13058",
       "whatsappNumber": "+91 99944 13058",
-      "admissionNumber": "+91 94883 76009",
+      "admissionNumber": "9994805681, 8300637414",
       "emergencyNumber": ""
     },
     "emails": {
-      "general": "asmhead@achariya.org",
-      "principal": "asmhead@achariya.org",
-      "admissions": "asmlead@achariya.org"
+      "general": "ASMOFFICE@ACHARIYA.ORG",
+      "principal": "asmlead@achariya.org",
+      "admissions": "ASMOFFICE@ACHARIYA.ORG"
     },
     "principal": {
-      "name": "",
-      "email": "asmhead@achariya.org",
+      "name": "SHALINI.J.S",
+      "email": "asmlead@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 99944 13058"
     },
-    "website": "https://asm.edu.in/",
+    "website": "http://www.asm.edu.in",
     "socialMedia": {
       "twitter": "https://twitter.com/achariyaschools",
-      "youtube": "https://www.youtube.com/@ACHARIYAVillianur-jm3gm",
-      "facebook": "https://www.facebook.com/AchariyaASMCBSEPondicherry/",
-      "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": "https://www.instagram.com/asm.villianur/"
+      "youtube": "ACHARIYA Villianur - YouTube",
+      "facebook": "Achariya ASM CBSE Puducherry | Facebook",
+      "linkedin": "Nil",
+      "instagram": "https://www.instagram.com/achariya_asm.puducherry/"
     },
     "carouselImages": [],
     "studentImages": [],
@@ -1587,8 +1606,6 @@ export const allSchoolsData = [
       "UPPER PRIMARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
       "I",
       "II",
       "III",
@@ -1678,16 +1695,16 @@ export const allSchoolsData = [
     "shortName": "Aklavya International School",
     "board": "ICSE",
     "boardAffiliation": null,
-    "affiliationNumber": null,
-    "establishedYear": null,
+    "affiliationNumber": "PN002",
+    "establishedYear": "2004",
     "type": "MAIN_CAMPUS",
-    "campusType": "Urban",
-    "city": "Thengaithittu",
-    "district": "Puducherry",
+    "campusType": "MAIN CAMPUS",
+    "city": "PONDICHERRY",
+    "district": "PONDICHERRY",
     "state": "Puducherry",
     "address": {
-      "line1": "Fishing Harbour Road",
-      "line2": "Thengaitittu",
+      "line1": "Aklavya International School, Fishing Harbor Rd, Thengaithittu, Puducherry, 605005",
+      "line2": "",
       "pincode": "605004",
       "landmark": ""
     },
@@ -1697,29 +1714,29 @@ export const allSchoolsData = [
       "googleMapsUrl": ""
     },
     "contacts": {
-      "officeNumber": "+91 94422 66374",
-      "whatsappNumber": "+91 94422 66374",
-      "admissionNumber": "+91 94422 66374",
+      "officeNumber": "+91 94425 99024",
+      "whatsappNumber": "+91 94425 99024",
+      "admissionNumber": "+91 94425 99024",
       "emergencyNumber": ""
     },
     "emails": {
-      "general": "ep.aklavya@achariya.org",
-      "principal": "",
-      "admissions": "ep.aklavya@achariya.org"
+      "general": "aklavya.office@achariya.org",
+      "principal": "aklavya@achariya.org",
+      "admissions": "aklavya.office@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "Charanaya B",
+      "email": "aklavya@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 94895 14680"
     },
-    "website": "http://aklavya.in/",
+    "website": "https://aklavya.in",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
-      "facebook": "",
+      "youtube": "AKLAVYA INTERNATIONAL SCHOOL - PUDUCHERRY - YouTube",
+      "facebook": "www.facebook.com/AchariyaAklavyaPuducherry/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": ""
+      "instagram": "www.instagram.com/aklavya_international_school_/"
     },
     "carouselImages": [],
     "studentImages": [],
@@ -1731,9 +1748,6 @@ export const allSchoolsData = [
       "HIGHER SECONDARY"
     ],
     "classesOffered": [
-      "Pre-Mont",
-      "LKG",
-      "UKG",
       "I",
       "II",
       "III",
@@ -1759,17 +1773,17 @@ export const allSchoolsData = [
     "shortName": "Aklavya RP",
     "board": "ICSE",
     "boardAffiliation": null,
-    "affiliationNumber": null,
+    "affiliationNumber": "Vide No.PN002",
     "establishedYear": null,
     "type": "FEEDER_CENTER",
     "campusType": "Urban",
-    "city": "Reddiarpalayam",
+    "city": "Puducherry",
     "district": "Puducherry",
     "state": "Puducherry",
     "address": {
-      "line1": "No. 56, Anthoniar Koil Street",
-      "line2": "Reddiarpalayam",
-      "pincode": "605010",
+      "line1": "No.56, Anthoniar Koil Street,Reddiarpalayam,",
+      "line2": "",
+      "pincode": "605 010",
       "landmark": ""
     },
     "gpsLocation": {
@@ -1789,15 +1803,15 @@ export const allSchoolsData = [
       "admissions": "rp.aklavya@achariya.org"
     },
     "principal": {
-      "name": "",
+      "name": "Nithya Senthil kumar",
       "email": "",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 93444 97461"
     },
     "website": "http://aklavya.in/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
+      "youtube": "https://www.youtube.com/channel/UCcFJUDiYa5li9x1ojEVxYdg",
       "facebook": "",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
       "instagram": ""
@@ -1806,14 +1820,12 @@ export const allSchoolsData = [
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
-      "PRIMARY"
+      "PRE-MONTESSORI"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
-      "I"
+      "Pre-Mont"
     ],
-    "uptoGrade": "I",
+    "uptoGrade": "Pre-Mont",
     "mandatoryDisclosureDocumentDriveLink": null,
     "successStories": [],
     "parentTrust": []
@@ -1891,15 +1903,15 @@ export const allSchoolsData = [
     "shortName": "Sri Sampoorna Vidyalayam",
     "board": "STATE BOARD",
     "boardAffiliation": null,
-    "affiliationNumber": null,
-    "establishedYear": null,
+    "affiliationNumber": "22264",
+    "establishedYear": "2005",
     "type": "MAIN_CAMPUS",
-    "campusType": "Urban",
-    "city": "Villianur",
-    "district": "Puducherry",
+    "campusType": "MAIN CAMPUS",
+    "city": "VILLIANUR",
+    "district": "PUDUCHERRY",
     "state": "Puducherry",
     "address": {
-      "line1": "Achariyapuram, Villianur",
+      "line1": "ACHARIYAPURAM, URUVAIYAR, VILLIANUR, PUDUCHERRY-605110",
       "line2": "",
       "pincode": "605110",
       "landmark": ""
@@ -1916,23 +1928,23 @@ export const allSchoolsData = [
       "emergencyNumber": ""
     },
     "emails": {
-      "general": "smphead@achariya.org",
-      "principal": "",
-      "admissions": "smphead@achariya.org"
+      "general": "ssvoffice@achariya.org",
+      "principal": "smphead@achariya.org",
+      "admissions": "ssvoffice@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "GAYATHREE. V",
+      "email": "smphead@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 83003 16366"
     },
-    "website": "https://ssv.edu.in/",
+    "website": "https://www.ssv.edu.in/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
-      "facebook": "",
+      "youtube": "https://youtube.com/@achariya.ssvvillianur?si=ewOYfUVHED6tiJlv",
+      "facebook": "https://www.facebook.com/share/1D8XMrg78M/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": ""
+      "instagram": "ACHARIYA SRI SAMPOURNA VIDYALAYAM HSS - VILLIANUR"
     },
     "carouselImages": [],
     "studentImages": [],
@@ -1944,8 +1956,6 @@ export const allSchoolsData = [
       "HIGHER SECONDARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
       "I",
       "II",
       "III",
@@ -1971,16 +1981,16 @@ export const allSchoolsData = [
     "shortName": "ASM Western Ghats International",
     "board": "CBSE",
     "boardAffiliation": null,
-    "affiliationNumber": null,
+    "affiliationNumber": "1930648",
     "establishedYear": "2011",
     "type": "MAIN_CAMPUS",
-    "campusType": "Urban",
-    "city": "Pudur",
+    "campusType": "Main Campus",
+    "city": "Coimbatore",
     "district": "Coimbatore",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "3G Road, Punga Gundan",
-      "line2": "Pudur",
+      "line1": "3G Road, PungaGounden Pudur, P.G, Pudur, Ettimadai, Tamil Nadu 641112",
+      "line2": "",
       "pincode": "641112",
       "landmark": "Foothills of Western Ghats, Ettimadai"
     },
@@ -1990,34 +2000,36 @@ export const allSchoolsData = [
       "googleMapsUrl": ""
     },
     "contacts": {
-      "officeNumber": "+91 73730 70007",
-      "whatsappNumber": "+91 73730 70007",
-      "admissionNumber": "+91 73730 70007",
+      "officeNumber": "+91 90954 70007",
+      "whatsappNumber": "+91 90954 70007",
+      "admissionNumber": "9095470007/ 7373070007",
       "emergencyNumber": ""
     },
     "emails": {
-      "general": "principal.awgi@achariya.org",
+      "general": "office.awgi@achariya.org",
       "principal": "principal.awgi@achariya.org",
-      "admissions": "principal.awgi@achariya.org"
+      "admissions": "office.awgi@achariya.org"
     },
     "principal": {
-      "name": "",
+      "name": "SARANYA S",
       "email": "principal.awgi@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 95241 70707"
     },
-    "website": "https://achariyacoimbatore.com/",
+    "website": "https://achariya.in/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
-      "facebook": "https://www.facebook.com/TheWesternGhatsInternationalSchool/",
+      "youtube": "https://youtube.com/@achariya.coimbatore?si=NTapwzD42wKbTNYP",
+      "facebook": "https://www.facebook.com/share/198zWdAc52/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": ""
+      "instagram": "https://www.instagram.com/achariya_coimbatore_?igsh=dWZudXBmamJ1a3Nt"
     },
     "carouselImages": [],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
+      "PRE-MONTESSORI",
+      "MONTESSORI",
       "PRIMARY",
       "UPPER PRIMARY",
       "SECONDARY",
@@ -2025,15 +2037,22 @@ export const allSchoolsData = [
     ],
     "classesOffered": [
       "Pre-Mont",
-      "LKG",
-      "UKG",
+      "Mont 1",
+      "Mont 2",
       "I",
       "II",
       "III",
       "IV",
-      "V"
+      "V",
+      "VI",
+      "VII",
+      "VIII",
+      "IX",
+      "X",
+      "XI",
+      "XII"
     ],
-    "uptoGrade": "V",
+    "uptoGrade": "XII",
     "mandatoryDisclosureDocumentDriveLink": null,
     "successStories": [],
     "parentTrust": []
@@ -2045,16 +2064,16 @@ export const allSchoolsData = [
     "shortName": "ASM Erode",
     "board": "CBSE",
     "boardAffiliation": null,
-    "affiliationNumber": null,
-    "establishedYear": "2008",
+    "affiliationNumber": "1930476",
+    "establishedYear": "2021",
     "type": "MAIN_CAMPUS",
-    "campusType": "Urban",
-    "city": "Kathirampatti",
-    "district": "Erode",
+    "campusType": "Main Campus",
+    "city": "ERODE",
+    "district": "ERODE",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "Vannankattu Valasu, Perundurai Road",
-      "line2": "Kathirampatti",
+      "line1": "Vannankattu Valasu, Kathirampatti(PO), Perundurai Main Road, Erode",
+      "line2": "",
       "pincode": "638107",
       "landmark": ""
     },
@@ -2064,29 +2083,29 @@ export const allSchoolsData = [
       "googleMapsUrl": ""
     },
     "contacts": {
-      "officeNumber": "+91 94422 44153",
-      "whatsappNumber": "+91 94422 44153",
+      "officeNumber": "+91 85250 00444",
+      "whatsappNumber": "+91 85250 00444",
       "admissionNumber": "+91 85250 00333",
       "emergencyNumber": ""
     },
     "emails": {
-      "general": "principal.aiis@achariya.org",
+      "general": "ofice.aiis@achariya.org",
       "principal": "principal.aiis@achariya.org",
-      "admissions": "principal.aiis@achariya.org"
+      "admissions": "ofice.aiis@achariya.org"
     },
     "principal": {
-      "name": "",
+      "name": "AJITH KUMAR S P",
       "email": "principal.aiis@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 73388 16930"
     },
-    "website": "https://achariya.in/tamil-nadu/",
+    "website": "https://share.google/hWj3XfZy6qpvMASGz",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
-      "facebook": "https://www.facebook.com/induinternationalschoolerode/",
+      "youtube": "https://youtube.com/@achariya-erode?si=OqaQ8J8x2GC3tkBM",
+      "facebook": "https://www.facebook.com/share/1LU7Yu9ViL/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": "https://www.instagram.com/inducbse/"
+      "instagram": "https://www.instagram.com/achariya_erode?igsh=MWUwbDdseTVkZDF5Yw=="
     },
     "carouselImages": [],
     "studentImages": [],
@@ -2098,9 +2117,6 @@ export const allSchoolsData = [
       "HIGHER SECONDARY"
     ],
     "classesOffered": [
-      "Pre-Mont",
-      "LKG",
-      "UKG",
       "I",
       "II",
       "III",
@@ -2127,16 +2143,16 @@ export const allSchoolsData = [
     "board": "CBSE",
     "boardAffiliation": null,
     "affiliationNumber": null,
-    "establishedYear": null,
+    "establishedYear": "2022",
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Erode",
-    "district": "Erode",
+    "campusType": "FEEDER",
+    "city": "ERODE",
+    "district": "ERODE",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "No. 530, Kuppanna Street",
-      "line2": "Erode",
-      "pincode": "638011",
+      "line1": "H-45,80 FEET RD PERIYAR NAGAR",
+      "line2": "",
+      "pincode": "638001",
       "landmark": ""
     },
     "gpsLocation": {
@@ -2152,22 +2168,22 @@ export const allSchoolsData = [
     },
     "emails": {
       "general": "asm.efc@achariya.org",
-      "principal": "",
+      "principal": "asm.efc@achariya.org",
       "admissions": "asm.efc@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "SHEEBA.P",
+      "email": "asm.efc@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 93611 89299"
     },
     "website": "https://achariya.in/tamil-nadu/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
-      "facebook": "",
+      "youtube": "https://youtube.com/@achariyaerode?si=-txO3v33w4RaGhxm",
+      "facebook": "https://www.facebook.com/profile.php?id=61584635987978",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": ""
+      "instagram": "https://www.instagram.com/achariya.pre_primary_erode/"
     },
     "carouselImages": [],
     "studentImages": [],
@@ -2194,15 +2210,15 @@ export const allSchoolsData = [
     "board": "CBSE",
     "boardAffiliation": null,
     "affiliationNumber": null,
-    "establishedYear": null,
+    "establishedYear": "2023",
     "type": "FEEDER_CENTER",
-    "campusType": "Urban",
-    "city": "Perundurai",
-    "district": "Erode",
+    "campusType": "FEEDER",
+    "city": "PERUNDURAI",
+    "district": "ERODE",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "No. 165, KEVI Campus, Agrahara Street",
-      "line2": "Perundurai",
+      "line1": "NO,165 KEVI CAMPUS,AGRAHARA, ST, PERUNDURAI,ERODE",
+      "line2": "",
       "pincode": "638052",
       "landmark": ""
     },
@@ -2219,19 +2235,19 @@ export const allSchoolsData = [
     },
     "emails": {
       "general": "asm.epc@achariya.org",
-      "principal": "",
+      "principal": "asm.epc@achariya.org",
       "admissions": "asm.epc@achariya.org"
     },
     "principal": {
       "name": "",
-      "email": "",
+      "email": "asm.epc@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 93611 89311"
     },
     "website": "https://achariya.in/tamil-nadu/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
+      "youtube": "www.youtube.com/@ASMEPC",
       "facebook": "",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
       "instagram": ""
@@ -2328,15 +2344,15 @@ export const allSchoolsData = [
     "board": "CBSE",
     "boardAffiliation": null,
     "affiliationNumber": null,
-    "establishedYear": null,
+    "establishedYear": "2022",
     "type": "MAIN_CAMPUS",
-    "campusType": "Urban",
-    "city": "K. Sathanur",
-    "district": "Tiruchirappalli",
+    "campusType": "Main Campus",
+    "city": "Trichy",
+    "district": "Trichy",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "No. 88C/2, K. Sathanur Main Road",
-      "line2": "K. Sathanur, K.K. Nagar Post",
+      "line1": "K.Sathanur,k.k nagar,trichy.",
+      "line2": "",
       "pincode": "620021",
       "landmark": ""
     },
@@ -2347,40 +2363,43 @@ export const allSchoolsData = [
     },
     "contacts": {
       "officeNumber": "+91 93611 89304",
-      "whatsappNumber": "+91 95008 62693",
+      "whatsappNumber": "+91 93611 89304",
       "admissionNumber": "+91 93459 16966",
       "emergencyNumber": ""
     },
     "emails": {
-      "general": "asmtrichy.office@achariya.org",
+      "general": "www.achariya.in",
       "principal": "principal.trichy@achariya.org",
-      "admissions": "asmtrichy.office@achariya.org"
+      "admissions": "www.achariya.in"
     },
     "principal": {
-      "name": "",
+      "name": "A.M.Abdus salam",
       "email": "principal.trichy@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 93459 16966"
     },
     "website": "https://achariyatrichy.com/",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
-      "facebook": "https://www.facebook.com/profile.php?id=100084004511276",
+      "youtube": "https://youtube.com/@achariya.trichy?si=PI24qlF1kvaNYw1f",
+      "facebook": "https://www.facebook.com/share/1DDyNyLsEX/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": "https://www.instagram.com/asm_trichy/"
+      "instagram": "https://www.instagram.com/achariya_asm.trichy?igsh=aXZkcWdrYWIxMWN0"
     },
     "carouselImages": [],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
+      "PRE-MONTESSORI",
+      "MONTESSORI",
       "PRIMARY",
       "UPPER PRIMARY",
       "SECONDARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
+      "Pre-Mont",
+      "Mont 1",
+      "Mont 2",
       "I",
       "II",
       "III",
@@ -2389,9 +2408,10 @@ export const allSchoolsData = [
       "VI",
       "VII",
       "VIII",
-      "IX"
+      "IX",
+      "X"
     ],
-    "uptoGrade": "IX",
+    "uptoGrade": "X",
     "mandatoryDisclosureDocumentDriveLink": null,
     "successStories": [],
     "parentTrust": []
@@ -2403,16 +2423,16 @@ export const allSchoolsData = [
     "shortName": "ASM Karaikal",
     "board": "CBSE",
     "boardAffiliation": null,
-    "affiliationNumber": null,
+    "affiliationNumber": "2930096",
     "establishedYear": null,
     "type": "MAIN_CAMPUS",
-    "campusType": "Urban",
-    "city": "Keezhakasakudy",
-    "district": "Karaikal",
+    "campusType": "MAIN CAMPUS",
+    "city": "KARAIKAL",
+    "district": "KARAIKAL",
     "state": "Puducherry",
     "address": {
-      "line1": "No. 14, Main Road (Near Indian Oil Petrol Bunk)",
-      "line2": "Keezhakasakudy, Kottucherry",
+      "line1": "NO.14, MAIN ROAD, NEAR INDIAN OIL PETROL BUNK, KEEZHAKASAKUDY, KARAIKAL-609605",
+      "line2": "",
       "pincode": "609605",
       "landmark": "Near Indian Oil Petrol Bunk"
     },
@@ -2422,9 +2442,9 @@ export const allSchoolsData = [
       "googleMapsUrl": ""
     },
     "contacts": {
-      "officeNumber": "+91 63691 35002",
-      "whatsappNumber": "+91 96773 99322",
-      "admissionNumber": "+91 94422 55369",
+      "officeNumber": "+91 63691 35781",
+      "whatsappNumber": "+91 63691 35781",
+      "admissionNumber": "+91 63691 35781",
       "emergencyNumber": ""
     },
     "emails": {
@@ -2433,7 +2453,7 @@ export const allSchoolsData = [
       "admissions": "asm.kkl@achariya.org"
     },
     "principal": {
-      "name": "",
+      "name": "ARUL KURINJI",
       "email": "",
       "image": "",
       "mobile": ""
@@ -2450,29 +2470,17 @@ export const allSchoolsData = [
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
-      "PRIMARY",
-      "UPPER PRIMARY",
-      "SECONDARY",
-      "HIGHER SECONDARY"
+      "PRE-MONTESSORI",
+      "MONTESSORI",
+      "PRIMARY"
     ],
     "classesOffered": [
       "Pre-Mont",
-      "LKG",
-      "UKG",
-      "I",
-      "II",
-      "III",
-      "IV",
-      "V",
-      "VI",
-      "VII",
-      "VIII",
-      "IX",
-      "X",
-      "XI",
-      "XII"
+      "Mont 1",
+      "Mont 2",
+      "I"
     ],
-    "uptoGrade": "XII",
+    "uptoGrade": "I",
     "mandatoryDisclosureDocumentDriveLink": null,
     "successStories": [],
     "parentTrust": []
@@ -2482,18 +2490,18 @@ export const allSchoolsData = [
     "schoolCode": "ABSM-TINDIVANAM",
     "schoolName": "ACHARIYA BALA SIKSHA MANDIR",
     "shortName": "ABSM Tindivanam",
-    "board": "CBSE",
+    "board": "STATE BOARD",
     "boardAffiliation": null,
-    "affiliationNumber": null,
-    "establishedYear": null,
+    "affiliationNumber": "04/2017",
+    "establishedYear": "2017",
     "type": "MAIN_CAMPUS",
-    "campusType": "Urban",
-    "city": "Kaveripakkam",
-    "district": "Villupuram",
+    "campusType": "FEEDER CENTER",
+    "city": "TINDIVANAM",
+    "district": "VILLUPURAM",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "No. 24/13, Setan Kuttai Street",
-      "line2": "Kaveripakkam",
+      "line1": "NO.24/13, SETAN KUTTAI STREET, KAVERIPAKKAM, TINDIVANAM 604 001",
+      "line2": "",
       "pincode": "604001",
       "landmark": "Chennai NH Road"
     },
@@ -2503,53 +2511,49 @@ export const allSchoolsData = [
       "googleMapsUrl": ""
     },
     "contacts": {
-      "officeNumber": "+91 83006 45414",
-      "whatsappNumber": "+91 83006 45414",
-      "admissionNumber": "+91 95663 60345",
+      "officeNumber": "+91 89259 73136",
+      "whatsappNumber": "+91 89259 73136",
+      "admissionNumber": "8925973136, 8300645414",
       "emergencyNumber": ""
     },
     "emails": {
-      "general": "absm.tindivanam@achariya.org",
-      "principal": "",
-      "admissions": "absm.tindivanam@achariya.org"
+      "general": "absm.tdmoffice@achariya.org",
+      "principal": "absm.tindivanam@achariya.org",
+      "admissions": "absm.tdmoffice@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "REVATHY.A",
+      "email": "absm.tindivanam@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 83006 45414"
     },
-    "website": "https://absm.edu.in/",
+    "website": "http://achariyatindivanam.com",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
-      "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
-      "facebook": "https://www.facebook.com/profile.php?id=61551556765197",
+      "youtube": "https://www.youtube.com/results?search_query=achariya+tindivanam",
+      "facebook": "https://www.facebook.com/AchariyaABSMtindivanam/",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": "https://www.instagram.com/absm_tindivanam/"
+      "instagram": "https://www.instagram.com/achariya_absm.tindivanam/"
     },
     "carouselImages": [],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
-      "PRIMARY",
-      "UPPER PRIMARY",
-      "SECONDARY"
+      "PRE-MONTESSORI",
+      "MONTESSORI",
+      "PRIMARY"
     ],
     "classesOffered": [
-      "LKG",
-      "UKG",
+      "Pre-Mont",
+      "Mont 1",
+      "Mont 2",
       "I",
       "II",
       "III",
       "IV",
-      "V",
-      "VI",
-      "VII",
-      "VIII",
-      "IX",
-      "X"
+      "V"
     ],
-    "uptoGrade": "X",
+    "uptoGrade": "V",
     "mandatoryDisclosureDocumentDriveLink": null,
     "successStories": [],
     "parentTrust": []
@@ -2561,16 +2565,16 @@ export const allSchoolsData = [
     "shortName": "ASM Villupuram",
     "board": "CBSE",
     "boardAffiliation": null,
-    "affiliationNumber": null,
-    "establishedYear": null,
+    "affiliationNumber": "10939/ C1/2023",
+    "establishedYear": "2015",
     "type": "MAIN_CAMPUS",
-    "campusType": "Urban",
-    "city": "Villupuram",
-    "district": "Villupuram",
+    "campusType": "BRANCH - 1",
+    "city": "VILLUPURAM",
+    "district": "VILLUPURAM",
     "state": "Tamil Nadu",
     "address": {
-      "line1": "No. 66/4, Muthuvel Layout",
-      "line2": "KK Road",
+      "line1": "R.S No.53/6B,K.K Road, Salamedu Village, Villupuram Municipality, Villupuram - 605602",
+      "line2": "",
       "pincode": "605602",
       "landmark": ""
     },
@@ -2580,43 +2584,41 @@ export const allSchoolsData = [
       "googleMapsUrl": ""
     },
     "contacts": {
-      "officeNumber": "+91 94422 66217",
-      "whatsappNumber": "+91 94422 66217",
+      "officeNumber": "+91 63691 35684",
+      "whatsappNumber": "+91 63691 35684",
       "admissionNumber": "+91 94422 66584",
       "emergencyNumber": ""
     },
     "emails": {
-      "general": "asm.vpm@achariya.org",
-      "principal": "",
-      "admissions": "asm.vpm@achariya.org"
+      "general": "asmvpm.office@achariya.org",
+      "principal": "asm.vpm@achariya.org",
+      "admissions": "asmvpm.office@achariya.org"
     },
     "principal": {
-      "name": "",
-      "email": "",
+      "name": "ESWARY K",
+      "email": "asm.vpm@achariya.org",
       "image": "",
-      "mobile": ""
+      "mobile": "+91 94422 66217"
     },
-    "website": "https://achariya.in/tamil-nadu/",
+    "website": "https://achariyavillupuram.com",
     "socialMedia": {
       "twitter": "https://x.com/achariyaschools",
       "youtube": "https://www.youtube.com/c/AchariyaWorldClassEducation",
       "facebook": "https://www.facebook.com/profile.php?id=100083352668293",
       "linkedin": "https://www.linkedin.com/company/achariya-world-class-institutions",
-      "instagram": "https://www.instagram.com/asm_vpm/"
+      "instagram": "https://www.instagram.com/achariya_asm.villupuram/"
     },
     "carouselImages": [],
     "studentImages": [],
     "infraImages": [],
     "stagesOfSchooling": [
+      "MONTESSORI",
       "PRIMARY",
-      "UPPER PRIMARY",
-      "SECONDARY",
-      "HIGHER SECONDARY"
+      "UPPER PRIMARY"
     ],
     "classesOffered": [
-      "Pre-Mont",
-      "LKG",
-      "UKG",
+      "Mont 1",
+      "Mont 2",
       "I",
       "II",
       "III",
@@ -2624,11 +2626,9 @@ export const allSchoolsData = [
       "V",
       "VI",
       "VII",
-      "VIII",
-      "IX",
-      "X"
+      "VIII"
     ],
-    "uptoGrade": "X",
+    "uptoGrade": "VIII",
     "mandatoryDisclosureDocumentDriveLink": null,
     "successStories": [],
     "parentTrust": []

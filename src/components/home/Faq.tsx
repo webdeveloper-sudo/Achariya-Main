@@ -4,7 +4,16 @@ import React, { useState } from "react";
 import faqImage from "@/assets/images/campus/Achariya-College.jpg";
 import Heading from "../ui/Heading";
 
-const faqData = [
+interface FaqItem {
+  question: string;
+  answer: string;
+}
+
+interface FaqProps {
+  faqData?: FaqItem[];
+}
+
+const defaultFaqData = [
   {
     question: "What is the admission procedure at ACHARIYA?",
     answer: "Admissions can be initiated by filling out the online enquiry form on our website or by visiting the respective campus office directly. Once the enquiry is received, our admissions team will guide you through the stage-specific interaction and documentation process.",
@@ -27,8 +36,9 @@ const faqData = [
   },
 ];
 
-const Faq = () => {
+const Faq: React.FC<FaqProps> = ({ faqData }) => {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
+  const displayFaqs = faqData && faqData.length > 0 ? faqData : defaultFaqData;
 
   return (
     <div>
@@ -60,7 +70,7 @@ const Faq = () => {
             />
             
             <div className="space-y-4">
-              {faqData.map((item, idx) => {
+              {displayFaqs.map((item, idx) => {
                 const isOpen = openIndex === idx;
                 return (
                   <div

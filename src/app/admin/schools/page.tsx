@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useSearchParams, useRouter } from "next/navigation";
 import Image from "next/image";
+import { slugify } from "@/utils/slugify";
 import {
   Plus,
   Search,
@@ -666,7 +667,7 @@ export default function SchoolsCrudPage() {
                     </td>
                     <td className="px-6 py-4 text-right space-x-2">
                       <button
-                        onClick={() => handleOpenEditModal(sch)}
+                        onClick={() => router.push(`/admin/schools/edit/${slugify(sch.shortName)}`)}
                         className="p-2 bg-white/5 hover:bg-white/10 text-white rounded-xl transition-all cursor-pointer inline-flex"
                         title="Edit Campus"
                       >
