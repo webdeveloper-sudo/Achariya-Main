@@ -38,7 +38,9 @@ export async function GET() {
       );
     }
 
-    let filterQuery: any = {};
+    let enquiries = await prisma.enquiry.findMany({
+      orderBy: { createdAt: "desc" }
+    });
 
     // Campus-based scoping
     const isCampusUser = admin.role === "SCHOOL_CAMPUS_ADMIN" || admin.role === "SCHOOL_CAMPUS_HEAD";
@@ -46,17 +48,18 @@ export async function GET() {
       const schools = await prisma.school.findMany({
         where: { schoolCode: { in: admin.authorizedSchools } }
       });
-      const campusNames = schools.map(s => s.schoolName);
-      const campusShorts = schools.map(s => s.shortName);
+      const campusNames = schools.map(s => s.schoolName.toLowerCase().trim());
+      const campusShorts = schools.map(s => s.shortName.toLowerCase().trim());
       const combinedCampuses = Array.from(new Set([...campusNames, ...campusShorts]));
 
-      filterQuery.campus = { in: combinedCampuses };
+      enquiries = enquiries.filter((e) => {
+        if (!e.campus) return false;
+        const eCampus = e.campus.toLowerCase().trim();
+        return combinedCampuses.some(
+          (c) => eCampus === c || eCampus.includes(c) || c.includes(eCampus)
+        );
+      });
     }
-
-    const enquiries = await prisma.enquiry.findMany({
-      where: filterQuery,
-      orderBy: { createdAt: "desc" }
-    });
 
     return NextResponse.json({ success: true, data: enquiries });
   } catch (error: any) {

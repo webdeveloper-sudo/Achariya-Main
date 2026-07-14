@@ -43,7 +43,8 @@ const PAGES = [
   { path: "/admin/blogs", label: "Blogs CRUD" },
   { path: "/admin/events", label: "Events CRUD" },
   { path: "/admin/celebrations", label: "Celebrations CRUD" },
-  { path: "/admin/enquiries", label: "Admissions Enquiries" }
+  { path: "/admin/enquiries", label: "Admissions Enquiries" },
+  { path: "/admin/concepts", label: "Learning Concepts" }
 ];
 
 export default function ManageAdminsPage() {

@@ -68,11 +68,16 @@ export async function PUT(
       const schools = await prisma.school.findMany({
         where: { schoolCode: { in: admin.authorizedSchools } }
       });
-      const campusNames = schools.map(s => s.schoolName);
-      const campusShorts = schools.map(s => s.shortName);
-      const combinedCampuses = [...campusNames, ...campusShorts];
+      const campusNames = schools.map(s => s.schoolName.toLowerCase().trim());
+      const campusShorts = schools.map(s => s.shortName.toLowerCase().trim());
+      const combinedCampuses = Array.from(new Set([...campusNames, ...campusShorts]));
 
-      if (!combinedCampuses.includes(enquiry.campus)) {
+      const eCampus = (enquiry.campus || "").toLowerCase().trim();
+      const isAuthorized = combinedCampuses.some(
+        (c) => eCampus === c || eCampus.includes(c) || c.includes(eCampus)
+      );
+
+      if (!isAuthorized) {
         return NextResponse.json(
           { success: false, error: "Unauthorized to modify enquiries for this campus branch." },
           { status: 403 }

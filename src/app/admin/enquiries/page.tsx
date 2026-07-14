@@ -13,7 +13,8 @@ import {
   CheckCircle2, 
   ArrowUpDown,
   Filter,
-  X
+  X,
+  Download
 } from "lucide-react";
 
 interface Enquiry {
@@ -38,6 +39,8 @@ export default function AdminEnquiriesPage() {
   const [selectedEnquiry, setSelectedEnquiry] = useState<Enquiry | null>(null);
   const [statusFilter, setStatusFilter] = useState("all");
   const [updatingId, setUpdatingId] = useState<number | null>(null);
+  const [startDate, setStartDate] = useState("");
+  const [endDate, setEndDate] = useState("");
 
   // Load enquiries from the API
   const fetchEnquiries = async () => {
@@ -88,6 +91,57 @@ export default function AdminEnquiriesPage() {
     }
   };
 
+  // Export filtered enquiries as a CSV file
+  const exportToCSV = () => {
+    const headers = [
+      "Student Name",
+      "Parent Name",
+      "Phone",
+      "Email",
+      "Grade",
+      "Region",
+      "Campus",
+      "Source Page",
+      "Status",
+      "Date Enquired"
+    ];
+
+    const rows = filteredEnquiries.map((item) => [
+      item.studentName,
+      item.parentName,
+      item.phone,
+      item.email || "",
+      item.grade,
+      item.region,
+      item.campus,
+      item.sourcePage,
+      item.status,
+      new Date(item.createdAt).toLocaleDateString()
+    ]);
+
+    const csvContent = [
+      headers.join(","),
+      ...rows.map((row) =>
+        row
+          .map((val) => {
+            const str = String(val).replace(/"/g, '""');
+            return `"${str}"`;
+          })
+          .join(",")
+      )
+    ].join("\n");
+
+    const blob = new Blob([csvContent], { type: "text/csv;charset=utf-8;" });
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement("a");
+    link.setAttribute("href", url);
+    link.setAttribute("download", `achariya_enquiries_${new Date().toISOString().split("T")[0]}.csv`);
+    link.style.visibility = "hidden";
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+  };
+
   // Filter and search enquiries
   const filteredEnquiries = enquiries.filter((item) => {
     const matchesSearch =
@@ -99,7 +153,11 @@ export default function AdminEnquiriesPage() {
     const matchesStatus =
       statusFilter === "all" || item.status.toLowerCase() === statusFilter.toLowerCase();
 
-    return matchesSearch && matchesStatus;
+    const itemDate = new Date(item.createdAt).setHours(0, 0, 0, 0);
+    const matchesStartDate = !startDate || itemDate >= new Date(startDate).setHours(0, 0, 0, 0);
+    const matchesEndDate = !endDate || itemDate <= new Date(endDate).setHours(0, 0, 0, 0);
+
+    return matchesSearch && matchesStatus && matchesStartDate && matchesEndDate;
   });
 
   const getStatusBadgeColor = (status: string) => {
@@ -139,35 +197,84 @@ export default function AdminEnquiriesPage() {
       </div>
 
       {/* Filters and Search Bar */}
-      <div className="flex flex-col md:flex-row gap-4 justify-between items-stretch">
-        {/* Search Input */}
-        <div className="relative flex-1">
-          <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
-          <input
-            type="text"
-            placeholder="Search by student name, parent name, campus, or class..."
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full bg-[#151515] border border-white/5 rounded-2xl pl-12 pr-4 py-3.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-brand-yellow transition-all"
-          />
+      <div className="bg-[#151515] border border-white/5 rounded-3xl p-6 space-y-4">
+        <div className="flex flex-col lg:flex-row gap-4 justify-between items-stretch">
+          {/* Search Input */}
+          <div className="relative flex-1">
+            <Search className="absolute left-4 top-1/2 -translate-y-1/2 w-4 h-4 text-white/30" />
+            <input
+              type="text"
+              placeholder="Search by student name, parent name, campus, or class..."
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              className="w-full bg-[#1b222d] border border-white/5 rounded-2xl pl-12 pr-4 py-3.5 text-sm text-white placeholder-white/30 focus:outline-none focus:border-brand-yellow transition-all"
+            />
+          </div>
+
+          <div className="flex flex-wrap items-center gap-3">
+            {/* Status Filter */}
+            <div className="flex items-center gap-2.5 bg-[#1b222d] border border-white/5 rounded-2xl px-4 py-2">
+              <Filter className="w-3.5 h-3.5 text-white/40" />
+              <span className="text-[10px] font-bold text-white/50 uppercase tracking-wider">Status:</span>
+              <select
+                value={statusFilter}
+                onChange={(e) => setStatusFilter(e.target.value)}
+                className="bg-transparent text-xs text-white font-bold focus:outline-none cursor-pointer"
+              >
+                <option className="bg-[#151515]" value="all">All Enquiries</option>
+                <option className="bg-[#151515]" value="pending">Pending</option>
+                <option className="bg-[#151515]" value="interested">Interested</option>
+                <option className="bg-[#151515]" value="follow up">Follow up</option>
+                <option className="bg-[#151515]" value="admitted">Admitted</option>
+                <option className="bg-[#151515]" value="rejected">Rejected</option>
+              </select>
+            </div>
+
+            {/* Export CSV button */}
+            <button
+              onClick={exportToCSV}
+              disabled={filteredEnquiries.length === 0}
+              className="inline-flex items-center gap-2 px-4 py-2.5 bg-brand-yellow hover:bg-brand-gold text-brand-dark rounded-2xl text-xs uppercase tracking-wider font-black transition-all cursor-pointer shadow-md disabled:opacity-50"
+            >
+              <Download className="w-3.5 h-3.5" />
+              Export CSV
+            </button>
+          </div>
         </div>
 
-        {/* Status Filter */}
-        <div className="flex items-center gap-3 bg-[#151515] border border-white/5 rounded-2xl px-4 py-2 flex-shrink-0">
-          <Filter className="w-4 h-4 text-white/40" />
-          <span className="text-xs font-bold text-white/50 uppercase tracking-wider">Status:</span>
-          <select
-            value={statusFilter}
-            onChange={(e) => setStatusFilter(e.target.value)}
-            className="bg-transparent text-sm text-white font-bold focus:outline-none cursor-pointer"
-          >
-            <option className="bg-[#151515]" value="all">All Enquiries</option>
-            <option className="bg-[#151515]" value="pending">Pending</option>
-            <option className="bg-[#151515]" value="interested">Interested</option>
-            <option className="bg-[#151515]" value="follow up">Follow up</option>
-            <option className="bg-[#151515]" value="admitted">Admitted</option>
-            <option className="bg-[#151515]" value="rejected">Rejected</option>
-          </select>
+        {/* Date Filter Row */}
+        <div className="flex flex-wrap items-center gap-4 border-t border-white/5 pt-4 text-xs font-semibold text-white/70">
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] font-black uppercase tracking-wider text-white/40">From Date:</span>
+            <input
+              type="date"
+              value={startDate}
+              onChange={(e) => setStartDate(e.target.value)}
+              className="bg-[#1b222d] border border-white/5 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-brand-yellow text-xs"
+            />
+          </div>
+
+          <div className="flex items-center gap-2">
+            <span className="text-[10px] font-black uppercase tracking-wider text-white/40">To Date:</span>
+            <input
+              type="date"
+              value={endDate}
+              onChange={(e) => setEndDate(e.target.value)}
+              className="bg-[#1b222d] border border-white/5 rounded-xl px-3 py-2 text-white focus:outline-none focus:border-brand-yellow text-xs"
+            />
+          </div>
+
+          {(startDate || endDate) && (
+            <button
+              onClick={() => {
+                setStartDate("");
+                setEndDate("");
+              }}
+              className="text-[10px] text-brand-red hover:underline uppercase tracking-wider font-black"
+            >
+              Clear dates
+            </button>
+          )}
         </div>
       </div>
 

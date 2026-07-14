@@ -114,3 +114,21 @@ model Enquiry {
   status       String   @default("Pending")
   createdAt    DateTime @default(now())
 }
+
+model ConceptSubject {
+  id          Int            @id @default(autoincrement())
+  name        String
+  slug        String         @unique
+  description String         @db.Text
+  topics      ConceptTopic[]
+}
+
+model ConceptTopic {
+  id        Int            @id @default(autoincrement())
+  title     String
+  slug      String         @unique
+  content   String         @db.Text
+  subjectId Int
+  subject   ConceptSubject @relation(fields: [subjectId], references: [id], onDelete: Cascade)
+  createdAt DateTime       @default(now())
+}

@@ -18,6 +18,7 @@ import {
   Sparkles,
   School,
   MessageSquare,
+  BookMarked,
 } from "lucide-react";
 
 export default function AdminLayout({ children }: { children: React.ReactNode }) {
@@ -92,6 +93,7 @@ export default function AdminLayout({ children }: { children: React.ReactNode })
     { label: "Blogs CRUD", href: "/admin/blogs", icon: FileText },
     { label: "Events CRUD", href: "/admin/events", icon: Calendar },
     { label: "Celebrations CRUD", href: "/admin/celebrations", icon: Sparkles },
+    { label: "Learning Concepts", href: "/admin/concepts", icon: BookMarked },
     { label: "Enquiries", href: "/admin/enquiries", icon: MessageSquare },
     { label: "Manage Admins", href: "/admin/admins", icon: Shield },
   ];

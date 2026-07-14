@@ -23,72 +23,68 @@ const BannerAndBreadCrumbWithImage = ({
   const pathnames = pathname.split("/").filter(Boolean);
 
   return (
-    <section
-      className="
-        w-full 
-        h-[280px] md:h-[370px]
-        relative flex items-center justify-center text-white overflow-hidden
-        font-sans
-      "
-    >
-      {/* Background Image using Next.js Image component */}
-      <div className="absolute inset-0 z-0">
-        <Image
-          src={bgSrc}
-          alt={bannerAlt}
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover object-center"
-        />
-      </div>
-
-      {/* Breadcrumb - Absolute top left */}
-      <div
+    <>
+      <section
         className="
-          absolute top-5 left-6 md:top-6 md:left-10
-          text-xs md:text-sm font-semibold tracking-wide
-          flex flex-wrap items-center gap-1.5 md:gap-2 z-20
+          w-full 
+          h-[280px] md:h-[370px]
+          relative flex items-center justify-center text-white overflow-hidden
+          font-sans
         "
       >
-        <Link href="/" className="text-brand-dark/60 hover:text-brand-red transition-colors duration-150">
-          Home
-        </Link>
+        {/* Background Image using Next.js Image component */}
+        <div className="absolute inset-0 z-0">
+          <Image
+            src={bgSrc}
+            alt={bannerAlt}
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center"
+          />
+        </div>
 
-        {pathnames.length > 0 && <span className="text-brand-dark/60">/</span>}
+        {/* Center Image Logo */}
+        <div className="relative z-20 text-center px-4 flex flex-col items-center justify-center">
+          <Image
+            src={logoSrc}
+            alt={logoAlt}
+            priority
+            className="object-contain max-h-[245px] md:max-h-[290px] w-auto drop-shadow-xl"
+          />
+        </div>
+      </section>
 
-        {pathnames.map((name, index) => {
-          const isLast = index === pathnames.length - 1;
-          const routePath = "/" + pathnames.slice(0, index + 1).join("/");
+      {/* Breadcrumbs Bar below the Banner */}
+      <div className="w-full bg-brand-light/30 dark:bg-[#121212] border-b border-brand-dark/5 dark:border-white/5 py-4 px-6 md:px-10 font-sans">
+        <div className="container mx-auto flex flex-wrap items-center gap-1.5 md:gap-2 text-xs md:text-sm font-bold tracking-wide text-brand-dark/65 dark:text-white/60">
+          <Link href="/" className="hover:text-brand-red transition-colors duration-150">
+            Home
+          </Link>
 
-          return isLast ? (
-            <span key={name} className="capitalize text-brand-red font-black">
-              {name.replace(/-/g, " ")}
-            </span>
-          ) : (
-            <span key={name} className="flex items-center gap-1.5 md:gap-2">
-              <Link
-                href={routePath}
-                className="capitalize hover:text-brand-red text-brand-dark/60 transition-colors duration-150"
-              >
-                {name.replace(/-/g, " ")}
-              </Link>
-              <span className="text-brand-dark/60">/</span>
-            </span>
-          );
-        })}
+          {pathnames.length > 0 && <span className="text-brand-dark/30 dark:text-white/30">/</span>}
+
+          {pathnames.map((name, index) => {
+            const isLast = index === pathnames.length - 1;
+            const routePath = "/" + pathnames.slice(0, index + 1).join("/");
+            const label = name.replace(/-/g, " ");
+
+            return isLast ? (
+              <span key={name} className="capitalize text-brand-red font-black">
+                {label}
+              </span>
+            ) : (
+              <span key={name} className="flex items-center gap-1.5 md:gap-2">
+                <Link href={routePath} className="capitalize hover:text-brand-red transition-colors duration-150">
+                  {label}
+                </Link>
+                <span className="text-brand-dark/30 dark:text-white/30">/</span>
+              </span>
+            );
+          })}
+        </div>
       </div>
-
-      {/* Center Image Logo */}
-      <div className="relative z-20 text-center px-4 mt-6 flex flex-col items-center justify-center">
-        <Image
-          src={logoSrc}
-          alt={logoAlt}
-          priority
-          className="object-contain max-h-[245px] md:max-h-[290px] w-auto drop-shadow-xl"
-        />
-      </div>
-    </section>
+    </>
   );
 };
 
