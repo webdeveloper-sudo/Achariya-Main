@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant dark (&:where(.never-match-dark-mode-disabled));
+
 @theme {
   --font-sans: var(--font-poppins), sans-serif;
   --font-heading: var(--font-museo), serif;
@@ -18,13 +20,6 @@
 :root {
   --background: #ffffff;
   --foreground: #0f172a;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #090d16;
-    --foreground: #f8fafc;
-  }
 }
 
 
