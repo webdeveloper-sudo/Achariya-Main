@@ -69,7 +69,7 @@ export default function Overview() {
               </div>
             </div>
             
-            {/* Content highlights below image */}
+            {/* Content highlights  image */}
             <div className="p-4 grid grid-cols-2 gap-4 divide-x divide-brand-dark/5 dark:divide-brand-dark/20">
               <div className="flex flex-col items-center text-center p-2">
                 <BookOpen className="w-5 h-5 text-brand-red mb-1.5" />
